@@ -1,0 +1,24 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.integracion,NotificadorConsola,26,0,0,0,6,0,3,0,3,0
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.integracion,ResultadoPago,7,19,0,0,1,2,1,2,1,2
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.integracion,PasarelaPagoSimulada,54,0,6,0,15,0,7,0,4,0
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.repositorio,ClienteRepositoryEnMemoria,61,0,8,0,10,0,10,0,6,0
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.repositorio,ReservaRepositoryEnMemoria,48,0,2,0,9,0,5,0,4,0
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.repositorio,PaqueteRepositoryEnMemoria,30,0,0,0,6,0,4,0,4,0
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.reportes,ReporteVentas,0,309,0,42,0,55,0,23,0,2
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.reportes,GeneradorComprobante,24,482,8,46,4,80,9,21,1,2
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.modelo,Reserva,18,76,0,0,1,25,1,13,1,13
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.modelo,CategoriaCliente,0,21,0,0,0,4,0,1,0,1
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.modelo,Cliente,24,43,0,0,5,12,4,5,4,5
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.modelo,PaqueteTuristico,39,75,3,3,5,21,5,10,2,10
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.modelo,EstadoReserva,0,21,0,0,0,4,0,1,0,1
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.modelo,TipoDocumento,0,15,0,0,0,3,0,1,0,1
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.modelo,TipoDestino,0,15,0,0,0,3,0,1,0,1
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.servicio,CalculadoraPrecio,0,142,1,26,0,29,1,21,0,8
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.servicio,ReservaException,4,0,0,0,2,0,1,0,1,0
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.servicio,RegistroClienteService,250,0,32,0,57,0,25,0,9,0
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.servicio,ValidacionException,10,0,0,0,4,0,2,0,2,0
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.servicio,PoliticaCancelacion,59,0,16,0,18,0,10,0,2,0
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.servicio,PagoRechazadoException,4,0,0,0,2,0,1,0,1,0
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes.servicio,ReservaService,135,114,9,3,27,29,10,3,4,3
+Agencia de Viajes - Caso de pruebas y refactoring,pe.edu.ulima.is2.viajes,App,498,0,15,0,90,0,24,0,12,0

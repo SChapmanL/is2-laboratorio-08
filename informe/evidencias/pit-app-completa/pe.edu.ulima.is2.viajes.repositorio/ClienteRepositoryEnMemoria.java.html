@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>ClienteRepositoryEnMemoria.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package pe.edu.ulima.is2.viajes.repositorio;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import pe.edu.ulima.is2.viajes.modelo.Cliente;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import pe.edu.ulima.is2.viajes.modelo.TipoDocumento;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.ArrayList;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Optional;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public class ClienteRepositoryEnMemoria implements ClienteRepository {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private final List&#60;Cliente&#62; clientes = new ArrayList&#60;&#62;();</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public void guardar(Cliente cliente) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_16'/>
+16
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_16'>2</a>
+<span>
+
+1. lambda$guardar$0 : negated conditional &rarr; KILLED<br/>
+
+2. lambda$guardar$0 : replaced boolean return with true for pe/edu/ulima/is2/viajes/repositorio/ClienteRepositoryEnMemoria::lambda$guardar$0 &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        clientes.removeIf(c -&#62; c.getTipoDocumento() == cliente.getTipoDocumento()</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_17'/>
+17
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_17'>1</a>
+<span>
+
+1. lambda$guardar$0 : negated conditional &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                &#38;&#38; c.getNumeroDocumento().equals(cliente.getNumeroDocumento()));</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        clientes.add(cliente);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public Optional&#60;Cliente&#62; buscarPorDocumento(TipoDocumento tipo, String numero) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_23'/>
+23
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_23'>1</a>
+<span>
+
+1. buscarPorDocumento : replaced return value with Optional.empty for pe/edu/ulima/is2/viajes/repositorio/ClienteRepositoryEnMemoria::buscarPorDocumento &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return clientes.stream()</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_24'/>
+24
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_24'>3</a>
+<span>
+
+1. lambda$buscarPorDocumento$0 : negated conditional &rarr; KILLED<br/>
+
+2. lambda$buscarPorDocumento$0 : replaced boolean return with true for pe/edu/ulima/is2/viajes/repositorio/ClienteRepositoryEnMemoria::lambda$buscarPorDocumento$0 &rarr; KILLED<br/>
+
+3. lambda$buscarPorDocumento$0 : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .filter(c -&#62; c.getTipoDocumento() == tipo &#38;&#38; c.getNumeroDocumento().equals(numero))</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                .findFirst();</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public List&#60;Cliente&#62; listar() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_30'/>
+30
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_30'>1</a>
+<span>
+
+1. listar : replaced return value with Collections.emptyList for pe/edu/ulima/is2/viajes/repositorio/ClienteRepositoryEnMemoria::listar &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return List.copyOf(clientes);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@58c48b92_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@58c48b92_16'>16</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_16'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>lambda$guardar$0<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn06MismoNumeroDistintoTipo()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>lambda$guardar$0<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn06MismoNumeroDistintoTipo()]</span></span> replaced boolean return with true for pe/edu/ulima/is2/viajes/repositorio/ClienteRepositoryEnMemoria::lambda$guardar$0 &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@58c48b92_17'>17</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_17'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>lambda$guardar$0<br/><b>Killed by : </b>none</span></span> negated conditional &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.repositorio.ClienteRepositoryEnMemoria,-method=lambda$guardar$0,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Cliente;Lpe/edu/ulima/is2/viajes/modelo/Cliente;)Z],-indexes=[15],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.repositorio.ClienteRepositoryEnMemoria,-method=lambda$guardar$0,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Cliente;Lpe/edu/ulima/is2/viajes/modelo/Cliente;)Z],-indexes=[15],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.repositorio.ClienteRepositoryEnMemoria,-method=lambda$guardar$0,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Cliente;Lpe/edu/ulima/is2/viajes/modelo/Cliente;)Z],-indexes=[15],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn05NombresLimites()]</li> <li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn04PasaporteLimites()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@58c48b92_23'>23</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_23'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>buscarPorDocumento<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn01RegistroDni()]</span></span> replaced return value with Optional.empty for pe/edu/ulima/is2/viajes/repositorio/ClienteRepositoryEnMemoria::buscarPorDocumento &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@58c48b92_24'>24</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_24'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>lambda$buscarPorDocumento$0<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn01RegistroDni()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>lambda$buscarPorDocumento$0<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn05NombresLimites()]</span></span> replaced boolean return with true for pe/edu/ulima/is2/viajes/repositorio/ClienteRepositoryEnMemoria::lambda$buscarPorDocumento$0 &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>lambda$buscarPorDocumento$0<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn01RegistroDni()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@58c48b92_30'>30</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@58c48b92_30'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>listar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn06MismoNumeroDistintoTipo()]</span></span> replaced return value with Collections.emptyList for pe/edu/ulima/is2/viajes/repositorio/ClienteRepositoryEnMemoria::listar &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#5] (0 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#3] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#2] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#4] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#10] (0 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#12] (0 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#14] (0 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#9] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#7] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#8] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn36NombresDe61()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#18] (0 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#11] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#13] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#15] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#22] (0 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#20] (0 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#16] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#17] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#6] (3 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#21] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#23] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#24] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#25] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#26] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#27] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#19] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#29] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#28] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn06MismoNumeroDistintoTipo()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn02RegistroPasaporteNormalizaDatos()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn37DniDuplicado()] (3 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[test-template:casosInvalidos(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)]/[test-template-invocation:#1] (18 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn05NombresLimites()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn04PasaporteLimites()] (9 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn01RegistroDni()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn38PasaporteDuplicadoMismoTexto()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.cajanegra.RegistrarClienteTest]/[method:cn03CumpleDieciochoHoy()] (0 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.25.5 <a href='https://github.com/sponsors/hcoles'>support</a>
+
+</body>
+</html>

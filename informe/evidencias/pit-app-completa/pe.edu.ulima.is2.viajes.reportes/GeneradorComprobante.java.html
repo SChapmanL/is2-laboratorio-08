@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>GeneradorComprobante.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package pe.edu.ulima.is2.viajes.reportes;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import pe.edu.ulima.is2.viajes.modelo.CategoriaCliente;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import pe.edu.ulima.is2.viajes.modelo.EstadoReserva;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import pe.edu.ulima.is2.viajes.modelo.Reserva;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import pe.edu.ulima.is2.viajes.modelo.TipoDestino;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.time.LocalDate;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Locale;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * Genera el texto del comprobante de pago (boleta o factura) de una reserva.</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public class GeneradorComprobante {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private int c = 1;  // correlativo de boletas</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private int c2 = 1; // correlativo de facturas</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    // Genera el comprobante</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public String generar(Reserva r, String tipo, String ruc, String razonSocial, String direccion,</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                          boolean detalle, LocalDate fecha) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        String s = &#34;&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // obtener el total</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double t = r.getMontoTotal().doubleValue();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_25'/>
+25
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_25'>1</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (r.getEstado() == EstadoReserva.CANCELADA) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalStateException(&#34;No se emite comprobante de una reserva cancelada&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_28'/>
+28
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_28'>1</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (tipo.equals(&#34;BOLETA&#34;)) {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            // cabecera</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;========================================\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;       AGENCIA DE VIAJES ULIMA TOURS\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;            RUC 20123456789\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;========================================\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;BOLETA DE VENTA ELECTRONICA B001-&#34; + String.format(&#34;%06d&#34;, c) + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_35'/>
+35
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_35'>1</a>
+<span>
+
+1. generar : Replaced integer addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            c++;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_36'/>
+36
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_36'>2</a>
+<span>
+
+1. generar : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>            s += &#34;Fecha de emision: &#34; + (fecha.getDayOfMonth() &#60; 10 ? &#34;0&#34; : &#34;&#34;) + fecha.getDayOfMonth() + &#34;/&#34;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_37'/>
+37
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_37'>2</a>
+<span>
+
+1. generar : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                    + (fecha.getMonthValue() &#60; 10 ? &#34;0&#34; : &#34;&#34;) + fecha.getMonthValue() + &#34;/&#34; + fecha.getYear() + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;Cliente: &#34; + r.getCliente().getNombres() + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            // si el monto supera 700 se debe mostrar el documento del cliente</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_40'/>
+40
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_40'>2</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+2. generar : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if (t &#62; 700) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                s += &#34;Documento: &#34; + r.getCliente().getTipoDocumento() + &#34; &#34;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                        + r.getCliente().getNumeroDocumento() + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;----------------------------------------\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_45'/>
+45
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_45'>1</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if (detalle) {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                // detalle del paquete</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                s += &#34;Paquete: &#34; + r.getPaquete().getCodigo() + &#34; - &#34; + r.getPaquete().getDestino() + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_48'/>
+48
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_48'>2</a>
+<span>
+
+1. generar : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                s += &#34;Salida: &#34; + (r.getPaquete().getFechaSalida().getDayOfMonth() &#60; 10 ? &#34;0&#34; : &#34;&#34;)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                        + r.getPaquete().getFechaSalida().getDayOfMonth() + &#34;/&#34;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_50'/>
+50
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_50'>2</a>
+<span>
+
+1. generar : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                        + (r.getPaquete().getFechaSalida().getMonthValue() &#60; 10 ? &#34;0&#34; : &#34;&#34;)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                        + r.getPaquete().getFechaSalida().getMonthValue() + &#34;/&#34;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_52'/>
+52
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_52'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                        + r.getPaquete().getFechaSalida().getYear() + &#34; (&#34; + r.getPaquete().getDuracionDias()</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_53'/>
+53
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_53'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                        + &#34; dias)\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_54'/>
+54
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_54'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                s += &#34;Pasajeros: &#34; + r.getPasajeros() + &#34; x S/ &#34;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_55'/>
+55
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_55'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                        + String.format(Locale.US, &#34;%.2f&#34;, r.getPaquete().getPrecioPorPersona().doubleValue()) + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_56'/>
+56
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_56'>1</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                if (r.isSeguroCancelacion()) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_57'/>
+57
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_57'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                    s += &#34;Incluye seguro de cancelacion\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_58'/>
+58
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_58'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_59'/>
+59
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_59'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                s += &#34;----------------------------------------\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_60'/>
+60
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_60'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_61'/>
+61
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_61'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;TOTAL: S/ &#34; + String.format(Locale.US, &#34;%.2f&#34;, t) + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_62'/>
+62
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_62'>1</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        } else if (tipo.equals(&#34;FACTURA&#34;)) {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_63'/>
+63
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_63'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            // validar ruc</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_64'/>
+64
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_64'>4</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+2. generar : negated conditional &rarr; KILLED<br/>
+
+3. generar : negated conditional &rarr; KILLED<br/>
+
+4. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if (ruc == null || ruc.length() != 11 || !(ruc.startsWith(&#34;10&#34;) || ruc.startsWith(&#34;20&#34;))) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_65'/>
+65
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_65'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                throw new IllegalArgumentException(&#34;RUC invalido&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_66'/>
+66
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_66'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_67'/>
+67
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_67'>2</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+2. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if (razonSocial == null || razonSocial.trim().isEmpty()) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_68'/>
+68
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_68'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                throw new IllegalArgumentException(&#34;La razon social es obligatoria&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_69'/>
+69
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_69'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_70'/>
+70
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_70'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            // cabecera</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_71'/>
+71
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_71'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;========================================\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_72'/>
+72
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_72'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;       AGENCIA DE VIAJES ULIMA TOURS\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_73'/>
+73
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_73'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;            RUC 20123456789\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_74'/>
+74
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_74'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;========================================\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_75'/>
+75
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_75'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;FACTURA ELECTRONICA F001-&#34; + String.format(&#34;%06d&#34;, c2) + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_76'/>
+76
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_76'>1</a>
+<span>
+
+1. generar : Replaced integer addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            c2++;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_77'/>
+77
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_77'>2</a>
+<span>
+
+1. generar : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>            s += &#34;Fecha de emision: &#34; + (fecha.getDayOfMonth() &#60; 10 ? &#34;0&#34; : &#34;&#34;) + fecha.getDayOfMonth() + &#34;/&#34;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_78'/>
+78
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_78'>2</a>
+<span>
+
+1. generar : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                    + (fecha.getMonthValue() &#60; 10 ? &#34;0&#34; : &#34;&#34;) + fecha.getMonthValue() + &#34;/&#34; + fecha.getYear() + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_79'/>
+79
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_79'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;Senor(es): &#34; + razonSocial.trim() + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_80'/>
+80
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_80'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;RUC: &#34; + ruc + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_81'/>
+81
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_81'>2</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+2. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if (direccion != null &#38;&#38; !direccion.trim().isEmpty()) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_82'/>
+82
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_82'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                s += &#34;Direccion: &#34; + direccion.trim() + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_83'/>
+83
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_83'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_84'/>
+84
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_84'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;----------------------------------------\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_85'/>
+85
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_85'>1</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if (detalle) {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_86'/>
+86
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_86'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                // detalle del paquete</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_87'/>
+87
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_87'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                s += &#34;Paquete: &#34; + r.getPaquete().getCodigo() + &#34; - &#34; + r.getPaquete().getDestino() + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_88'/>
+88
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_88'>2</a>
+<span>
+
+1. generar : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                s += &#34;Salida: &#34; + (r.getPaquete().getFechaSalida().getDayOfMonth() &#60; 10 ? &#34;0&#34; : &#34;&#34;)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_89'/>
+89
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_89'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                        + r.getPaquete().getFechaSalida().getDayOfMonth() + &#34;/&#34;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_90'/>
+90
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_90'>2</a>
+<span>
+
+1. generar : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                        + (r.getPaquete().getFechaSalida().getMonthValue() &#60; 10 ? &#34;0&#34; : &#34;&#34;)</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_91'/>
+91
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_91'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                        + r.getPaquete().getFechaSalida().getMonthValue() + &#34;/&#34;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_92'/>
+92
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_92'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                        + r.getPaquete().getFechaSalida().getYear() + &#34; (&#34; + r.getPaquete().getDuracionDias()</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_93'/>
+93
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_93'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                        + &#34; dias)\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_94'/>
+94
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_94'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                s += &#34;Pasajeros: &#34; + r.getPasajeros() + &#34; x S/ &#34;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_95'/>
+95
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_95'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                        + String.format(Locale.US, &#34;%.2f&#34;, r.getPaquete().getPrecioPorPersona().doubleValue()) + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_96'/>
+96
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_96'>1</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                if (r.isSeguroCancelacion()) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_97'/>
+97
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_97'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                    s += &#34;Incluye seguro de cancelacion\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_98'/>
+98
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_98'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_99'/>
+99
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_99'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                s += &#34;----------------------------------------\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_100'/>
+100
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_100'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_101'/>
+101
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_101'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            // los paquetes internacionales son exportacion de servicios y no pagan IGV</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_102'/>
+102
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_102'>1</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if (r.getPaquete().getTipoDestino() == TipoDestino.INTERNACIONAL) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_103'/>
+103
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_103'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                s += &#34;OP. EXONERADA: S/ &#34; + String.format(Locale.US, &#34;%.2f&#34;, t) + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_104'/>
+104
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_104'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                s += &#34;IGV (18%): S/ &#34; + String.format(Locale.US, &#34;%.2f&#34;, 0.0) + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_105'/>
+105
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_105'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            } else {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_106'/>
+106
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_106'>1</a>
+<span>
+
+1. generar : Replaced double division with multiplication &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                double b = t / 1.18;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_107'/>
+107
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_107'>1</a>
+<span>
+
+1. generar : Replaced double subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                double i = t - b;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_108'/>
+108
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_108'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                s += &#34;OP. GRAVADA: S/ &#34; + String.format(Locale.US, &#34;%.2f&#34;, b) + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_109'/>
+109
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_109'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                s += &#34;IGV (18%): S/ &#34; + String.format(Locale.US, &#34;%.2f&#34;, i) + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_110'/>
+110
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_110'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_111'/>
+111
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_111'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;TOTAL: S/ &#34; + String.format(Locale.US, &#34;%.2f&#34;, t) + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_112'/>
+112
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_112'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        } else {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_113'/>
+113
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_113'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Tipo de comprobante desconocido: &#34; + tipo);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_114'/>
+114
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_114'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_115'/>
+115
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_115'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // pie</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_116'/>
+116
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_116'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        s += &#34;========================================\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_117'/>
+117
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_117'>1</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (r.getCliente().getCategoria() == CategoriaCliente.VIP) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_118'/>
+118
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_118'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;Gracias por ser cliente VIP!\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_119'/>
+119
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_119'>1</a>
+<span>
+
+1. generar : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        } else if (r.getCliente().getCategoria() == CategoriaCliente.FRECUENTE) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_120'/>
+120
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_120'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;Gracias por viajar nuevamente con nosotros\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_121'/>
+121
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_121'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        } else {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_122'/>
+122
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_122'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            s += &#34;Gracias por su preferencia\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_123'/>
+123
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_123'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_124'/>
+124
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_124'>1</a>
+<span>
+
+1. generar : replaced return value with &#34;&#34; for pe/edu/ulima/is2/viajes/reportes/GeneradorComprobante::generar &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return s;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_125'/>
+125
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_125'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_126'/>
+126
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_126'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_127'/>
+127
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_127'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    // formato antiguo de comprobante (ya no se usa, pero lo dejamos por si acaso)</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_128'/>
+128
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_128'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private String formatoAntiguo(Reserva r) {</span></pre></td></tr>
+
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_129'/>
+129
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_129'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class=''>        String s = &#34;COMPROBANTE\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_130'/>
+130
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_130'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class=''>        s += r.getCliente().getNombres() + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_131'/>
+131
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_131'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class=''>        s += &#34;S/ &#34; + r.getMontoTotal() + &#34;\n&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_132'/>
+132
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_132'>1</a>
+<span>
+
+1. formatoAntiguo : replaced return value with &#34;&#34; for pe/edu/ulima/is2/viajes/reportes/GeneradorComprobante::formatoAntiguo &rarr; NO_COVERAGE<br/>
+
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class='survived'>        return s;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_133'/>
+133
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_133'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@125c1134_134'/>
+134
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_134'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_25'>25</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_25'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaUmbralDocumento()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_28'>28</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_28'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaUmbralDocumento()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_35'>35</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_35'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:correlativos()]</span></span> Replaced integer addition with subtraction &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_36'>36</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_36'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaSinDetalle()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[80],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[80],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[80],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaUmbralDocumento()]</li> <li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:correlativos()]</li> <li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaSinDetalle()]</li> <li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaConDetalle()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_37'>37</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_37'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[95],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[95],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[95],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaUmbralDocumento()]</li> <li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:correlativos()]</li> <li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaSinDetalle()]</li> <li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaConDetalle()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaSinDetalle()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_40'>40</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_40'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaUmbralDocumento()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaUmbralDocumento()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_45'>45</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_45'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaSinDetalle()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_48'>48</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_48'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaConDetalle()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[166],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[166],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[166],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaConDetalle()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_50'>50</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_50'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaConDetalle()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[187],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[187],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[187],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaConDetalle()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_56'>56</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_56'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaConDetalle()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_62'>62</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_62'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_64'>64</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_64'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaNacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_67'>67</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_67'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_76'>76</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_76'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:correlativos()]</span></span> Replaced integer addition with subtraction &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_77'>77</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_77'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[365],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[365],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[365],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</li> <li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaNacional()]</li> <li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:correlativos()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_78'>78</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_78'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[380],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[380],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[380],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</li> <li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaNacional()]</li> <li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:correlativos()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_81'>81</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_81'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaNacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_85'>85</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_85'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_88'>88</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_88'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[451],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[451],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[451],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaNacional()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaNacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_90'>90</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_90'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaNacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[472],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[472],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante,-method=generar,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/Reserva;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/time/LocalDate;)Ljava/lang/String;],-indexes=[472],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaNacional()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_96'>96</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_96'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaNacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_102'>102</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_102'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_106'>106</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_106'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaNacional()]</span></span> Replaced double division with multiplication &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_107'>107</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_107'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaNacional()]</span></span> Replaced double subtraction with addition &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_117'>117</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_117'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_119'>119</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_119'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_124'>124</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_124'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>generar<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaUmbralDocumento()]</span></span> replaced return value with &#34;&#34; for pe/edu/ulima/is2/viajes/reportes/GeneradorComprobante::generar &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@125c1134_132'>132</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@125c1134_132'/> 
+
+<p class='NO_COVERAGE'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>formatoAntiguo<br/><b>Killed by : </b>none</span></span> replaced return value with &#34;&#34; for pe/edu/ulima/is2/viajes/reportes/GeneradorComprobante::formatoAntiguo &rarr; NO_COVERAGE</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaNacional()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:facturaInternacional()] (2 ms)</li><li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:correlativos()] (2 ms)</li><li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaConDetalle()] (9 ms)</li><li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaUmbralDocumento()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:errores()] (6 ms)</li><li>pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.refactoring.GeneradorComprobanteCaracterizacionTest]/[method:boletaSinDetalle()] (10 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.25.5 <a href='https://github.com/sponsors/hcoles'>support</a>
+
+</body>
+</html>

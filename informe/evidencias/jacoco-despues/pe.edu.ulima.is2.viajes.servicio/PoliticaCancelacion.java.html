@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PoliticaCancelacion.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Agencia de Viajes - Caso de pruebas y refactoring</a> &gt; <a href="index.source.html" class="el_package">pe.edu.ulima.is2.viajes.servicio</a> &gt; <span class="el_source">PoliticaCancelacion.java</span></div><h1>PoliticaCancelacion.java</h1><pre class="source lang-java linenums">package pe.edu.ulima.is2.viajes.servicio;
+
+import pe.edu.ulima.is2.viajes.modelo.CategoriaCliente;
+import pe.edu.ulima.is2.viajes.modelo.EstadoReserva;
+import pe.edu.ulima.is2.viajes.modelo.Reserva;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+
+/** Determina qué porcentaje del monto pagado se devuelve al cancelar una reserva. */
+<span class="fc" id="L11">public class PoliticaCancelacion {</span>
+
+    static final int DIAS_ANTICIPACION_ALTA = 30;
+    static final int DIAS_ANTICIPACION_MEDIA = 15;
+    static final int DIAS_ANTICIPACION_MINIMA = 7;
+
+    /**
+     * @param reserva          reserva que se desea cancelar
+     * @param fechaCancelacion día en que el cliente solicita la cancelación
+     * @return porcentaje a reembolsar (0 a 100)
+     */
+    public int porcentajeReembolso(Reserva reserva, LocalDate fechaCancelacion) {
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        if (reserva.getEstado() != EstadoReserva.CONFIRMADA) {</span>
+<span class="fc" id="L24">            return 0;</span>
+        }
+<span class="fc" id="L26">        long diasAntes = ChronoUnit.DAYS.between(fechaCancelacion, reserva.getPaquete().getFechaSalida());</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (diasAntes &lt; 0) {</span>
+<span class="fc" id="L28">            return 0;</span>
+        }
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (reserva.isSeguroCancelacion()) {</span>
+<span class="fc" id="L31">            return 100;</span>
+        }
+<span class="fc" id="L33">        CategoriaCliente categoria = reserva.getCliente().getCategoria();</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        if (diasAntes &gt;= DIAS_ANTICIPACION_ALTA) {</span>
+<span class="fc" id="L35">            return 90;</span>
+        }
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        if (diasAntes &gt;= DIAS_ANTICIPACION_MEDIA) {</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">            if (categoria == CategoriaCliente.VIP) {</span>
+<span class="fc" id="L39">                return 75;</span>
+            }
+<span class="fc" id="L41">            return 50;</span>
+        }
+<span class="fc bfc" id="L43" title="All 4 branches covered.">        if (diasAntes &gt;= DIAS_ANTICIPACION_MINIMA &amp;&amp; categoria != CategoriaCliente.REGULAR) {</span>
+<span class="fc" id="L44">            return 25;</span>
+        }
+<span class="fc" id="L46">        return 0;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

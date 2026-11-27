@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>CalculadoraPrecio.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package pe.edu.ulima.is2.viajes.servicio;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import pe.edu.ulima.is2.viajes.modelo.CategoriaCliente;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import pe.edu.ulima.is2.viajes.modelo.PaqueteTuristico;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import pe.edu.ulima.is2.viajes.modelo.TipoDestino;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.BigDecimal;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.RoundingMode;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.time.LocalDate;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.time.Month;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/** Calcula el monto total a pagar por una reserva. Las reglas est&#225;n en ENUNCIADO.md (Parte D). */</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public class CalculadoraPrecio {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    static final int MIN_PASAJEROS = 1;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    static final int MAX_PASAJEROS = 20;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    static final int RECARGO_TEMPORADA_ALTA = 15;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    static final int GRUPO_MEDIANO = 4;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    static final int GRUPO_GRANDE = 8;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    static final int DESCUENTO_MAXIMO = 15;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    static final BigDecimal SEGURO_NACIONAL = new BigDecimal(&#34;35.00&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    static final BigDecimal SEGURO_INTERNACIONAL = new BigDecimal(&#34;60.00&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private static final BigDecimal CIEN = BigDecimal.valueOf(100);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public BigDecimal calcular(PaqueteTuristico paquete, int pasajeros, CategoriaCliente categoria,</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                               boolean conSeguro) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_28'/>
+28
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_28'>4</a>
+<span>
+
+1. calcular : negated conditional &rarr; KILLED<br/>
+
+2. calcular : negated conditional &rarr; KILLED<br/>
+
+3. calcular : changed conditional boundary &rarr; KILLED<br/>
+
+4. calcular : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (pasajeros &#60; MIN_PASAJEROS || pasajeros &#62; MAX_PASAJEROS) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;La cantidad de pasajeros debe estar entre &#34;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                    + MIN_PASAJEROS + &#34; y &#34; + MAX_PASAJEROS);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal subtotal = paquete.getPrecioPorPersona().multiply(BigDecimal.valueOf(pasajeros));</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_33'/>
+33
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_33'>1</a>
+<span>
+
+1. calcular : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (esTemporadaAlta(paquete.getFechaSalida())) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            subtotal = subtotal.add(porcentaje(subtotal, RECARGO_TEMPORADA_ALTA));</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_37'/>
+37
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_37'>1</a>
+<span>
+
+1. calcular : Replaced integer addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        int descuento = descuentoPorGrupo(pasajeros) + descuentoPorCategoria(categoria);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_38'/>
+38
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_38'>2</a>
+<span>
+
+1. calcular : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. calcular : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (descuento &#62; DESCUENTO_MAXIMO) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            descuento = DESCUENTO_MAXIMO;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_40'/>
+40
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_40'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal total = subtotal.subtract(porcentaje(subtotal, descuento));</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_43'/>
+43
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_43'>1</a>
+<span>
+
+1. calcular : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (conSeguro) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            total = total.add(costoSeguro(paquete.getTipoDestino()).multiply(BigDecimal.valueOf(pasajeros)));</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_46'/>
+46
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_46'>1</a>
+<span>
+
+1. calcular : replaced return value with null for pe/edu/ulima/is2/viajes/servicio/CalculadoraPrecio::calcular &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return total.setScale(2, RoundingMode.HALF_UP);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    boolean esTemporadaAlta(LocalDate fechaSalida) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_50'/>
+50
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_50'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        Month mes = fechaSalida.getMonth();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_51'/>
+51
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_51'>5</a>
+<span>
+
+1. esTemporadaAlta : negated conditional &rarr; KILLED<br/>
+
+2. esTemporadaAlta : negated conditional &rarr; KILLED<br/>
+
+3. esTemporadaAlta : negated conditional &rarr; KILLED<br/>
+
+4. esTemporadaAlta : replaced boolean return with true for pe/edu/ulima/is2/viajes/servicio/CalculadoraPrecio::esTemporadaAlta &rarr; KILLED<br/>
+
+5. esTemporadaAlta : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return mes == Month.DECEMBER || mes == Month.JANUARY || mes == Month.FEBRUARY || mes == Month.JULY;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_52'/>
+52
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_52'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_53'/>
+53
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_53'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_54'/>
+54
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_54'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    int descuentoPorGrupo(int pasajeros) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_55'/>
+55
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_55'>2</a>
+<span>
+
+1. descuentoPorGrupo : negated conditional &rarr; KILLED<br/>
+
+2. descuentoPorGrupo : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (pasajeros &#62;= GRUPO_GRANDE) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_56'/>
+56
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_56'>1</a>
+<span>
+
+1. descuentoPorGrupo : replaced int return with 0 for pe/edu/ulima/is2/viajes/servicio/CalculadoraPrecio::descuentoPorGrupo &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return 10;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_57'/>
+57
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_57'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_58'/>
+58
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_58'>2</a>
+<span>
+
+1. descuentoPorGrupo : changed conditional boundary &rarr; KILLED<br/>
+
+2. descuentoPorGrupo : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (pasajeros &#62;= GRUPO_MEDIANO) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_59'/>
+59
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_59'>1</a>
+<span>
+
+1. descuentoPorGrupo : replaced int return with 0 for pe/edu/ulima/is2/viajes/servicio/CalculadoraPrecio::descuentoPorGrupo &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return 5;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_60'/>
+60
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_60'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_61'/>
+61
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_61'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        return 0;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_62'/>
+62
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_62'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_63'/>
+63
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_63'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_64'/>
+64
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_64'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    int descuentoPorCategoria(CategoriaCliente categoria) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_65'/>
+65
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_65'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        return switch (categoria) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_66'/>
+66
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_66'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            case VIP -&#62; 7;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_67'/>
+67
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_67'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            case FRECUENTE -&#62; 3;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_68'/>
+68
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_68'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            case REGULAR -&#62; 0;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_69'/>
+69
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_69'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        };</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_70'/>
+70
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_70'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_71'/>
+71
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_71'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_72'/>
+72
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_72'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private BigDecimal costoSeguro(TipoDestino tipoDestino) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_73'/>
+73
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_73'>2</a>
+<span>
+
+1. costoSeguro : replaced return value with null for pe/edu/ulima/is2/viajes/servicio/CalculadoraPrecio::costoSeguro &rarr; KILLED<br/>
+
+2. costoSeguro : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return tipoDestino == TipoDestino.NACIONAL ? SEGURO_NACIONAL : SEGURO_INTERNACIONAL;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_74'/>
+74
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_74'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_75'/>
+75
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_75'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_76'/>
+76
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_76'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private BigDecimal porcentaje(BigDecimal monto, int porcentaje) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_77'/>
+77
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_77'>1</a>
+<span>
+
+1. porcentaje : replaced return value with null for pe/edu/ulima/is2/viajes/servicio/CalculadoraPrecio::porcentaje &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return monto.multiply(BigDecimal.valueOf(porcentaje)).divide(CIEN);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_78'/>
+78
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_78'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5b9815b6_79'/>
+79
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_79'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_28'>28</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_28'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcular<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:pasajerosFueraDeRango(int)]/[test-template-invocation:#2]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcular<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:pasajerosFueraDeRango(int)]/[test-template-invocation:#3]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>calcular<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:veintePasajeros()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>calcular<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#9]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_33'>33</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_33'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcular<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:temporadaAlta()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_37'>37</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_37'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcular<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoDebajoDelTope()]</span></span> Replaced integer addition with subtraction &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_38'>38</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_38'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcular<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:temporadaAlta()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcular<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.servicio.CalculadoraPrecio,-method=calcular,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/PaqueteTuristico;ILpe/edu/ulima/is2/viajes/modelo/CategoriaCliente;Z)Ljava/math/BigDecimal;],-indexes=[58],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.servicio.CalculadoraPrecio,-method=calcular,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/PaqueteTuristico;ILpe/edu/ulima/is2/viajes/modelo/CategoriaCliente;Z)Ljava/math/BigDecimal;],-indexes=[58],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=pe.edu.ulima.is2.viajes.servicio.CalculadoraPrecio,-method=calcular,-methodDesc=(Lpe/edu/ulima/is2/viajes/modelo/PaqueteTuristico;ILpe/edu/ulima/is2/viajes/modelo/CategoriaCliente;Z)Ljava/math/BigDecimal;],-indexes=[58],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:temporadaAlta()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoDebajoDelTope()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#9]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorCategoria(pe.edu.ulima.is2.viajes.modelo.CategoriaCliente, java.lang.String)]/[test-template-invocation:#3]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:unPasajeroRegular()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:redondeoHalfUp()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#11]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorGrupo(int, java.lang.String)]/[test-template-invocation:#2]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorGrupo(int, java.lang.String)]/[test-template-invocation:#4]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorGrupo(int, java.lang.String)]/[test-template-invocation:#3]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoConTope()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#6]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#8]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#3]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:sinSeguroInternacional()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#4]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#5]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoSobreSubtotalConRecargo()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:seguroSinDescuento()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorCategoria(pe.edu.ulima.is2.viajes.modelo.CategoriaCliente, java.lang.String)]/[test-template-invocation:#2]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#1]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#10]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#12]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentosSeSuman()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:seguroNacional()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:seguroPorTipoDeDestino(pe.edu.ulima.is2.viajes.modelo.TipoDestino, java.lang.String)]/[test-template-invocation:#2]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:grupoMediano()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:grupoGrandeVip()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#7]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#2]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:veintePasajeros()]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:seguroPorTipoDeDestino(pe.edu.ulima.is2.viajes.modelo.TipoDestino, java.lang.String)]/[test-template-invocation:#1]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorGrupo(int, java.lang.String)]/[test-template-invocation:#1]</li> <li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorCategoria(pe.edu.ulima.is2.viajes.modelo.CategoriaCliente, java.lang.String)]/[test-template-invocation:#1]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_43'>43</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_43'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcular<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:temporadaAlta()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_46'>46</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_46'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcular<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:temporadaAlta()]</span></span> replaced return value with null for pe/edu/ulima/is2/viajes/servicio/CalculadoraPrecio::calcular &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_51'>51</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_51'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>esTemporadaAlta<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoDebajoDelTope()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>esTemporadaAlta<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:temporadaAlta()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>esTemporadaAlta<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoDebajoDelTope()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>esTemporadaAlta<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoDebajoDelTope()]</span></span> replaced boolean return with true for pe/edu/ulima/is2/viajes/servicio/CalculadoraPrecio::esTemporadaAlta &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>esTemporadaAlta<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoDebajoDelTope()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_55'>55</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_55'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>descuentoPorGrupo<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:temporadaAlta()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>descuentoPorGrupo<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoDebajoDelTope()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_56'>56</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_56'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>descuentoPorGrupo<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoDebajoDelTope()]</span></span> replaced int return with 0 for pe/edu/ulima/is2/viajes/servicio/CalculadoraPrecio::descuentoPorGrupo &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_58'>58</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_58'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>descuentoPorGrupo<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorGrupo(int, java.lang.String)]/[test-template-invocation:#2]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>descuentoPorGrupo<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:temporadaAlta()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_59'>59</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_59'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>descuentoPorGrupo<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentosSeSuman()]</span></span> replaced int return with 0 for pe/edu/ulima/is2/viajes/servicio/CalculadoraPrecio::descuentoPorGrupo &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_73'>73</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_73'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>costoSeguro<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:seguroSinDescuento()]</span></span> replaced return value with null for pe/edu/ulima/is2/viajes/servicio/CalculadoraPrecio::costoSeguro &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>costoSeguro<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:seguroSinDescuento()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5b9815b6_77'>77</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5b9815b6_77'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>porcentaje<br/><b>Killed by : </b>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:temporadaAlta()]</span></span> replaced return value with null for pe/edu/ulima/is2/viajes/servicio/CalculadoraPrecio::porcentaje &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:seguroSinDescuento()] (0 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:grupoGrandeVip()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:seguroNacional()] (0 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:seguroPorTipoDeDestino(pe.edu.ulima.is2.viajes.modelo.TipoDestino, java.lang.String)]/[test-template-invocation:#2] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:seguroPorTipoDeDestino(pe.edu.ulima.is2.viajes.modelo.TipoDestino, java.lang.String)]/[test-template-invocation:#1] (2 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:temporadaAlta()] (0 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoDebajoDelTope()] (0 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#9] (0 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorCategoria(pe.edu.ulima.is2.viajes.modelo.CategoriaCliente, java.lang.String)]/[test-template-invocation:#3] (0 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:unPasajeroRegular()] (0 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:redondeoHalfUp()] (0 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#11] (0 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorGrupo(int, java.lang.String)]/[test-template-invocation:#2] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorGrupo(int, java.lang.String)]/[test-template-invocation:#4] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorGrupo(int, java.lang.String)]/[test-template-invocation:#3] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoConTope()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#6] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#8] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#3] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:sinSeguroInternacional()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#4] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#5] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentoSobreSubtotalConRecargo()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorCategoria(pe.edu.ulima.is2.viajes.modelo.CategoriaCliente, java.lang.String)]/[test-template-invocation:#2] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#1] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#10] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#12] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:descuentosSeSuman()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:grupoMediano()] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#7] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:temporadaPorMes(int, java.lang.String)]/[test-template-invocation:#2] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:veintePasajeros()] (2 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorGrupo(int, java.lang.String)]/[test-template-invocation:#1] (6 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:descuentoPorCategoria(pe.edu.ulima.is2.viajes.modelo.CategoriaCliente, java.lang.String)]/[test-template-invocation:#1] (36 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:pasajerosFueraDeRango(int)]/[test-template-invocation:#3] (0 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:pasajerosFueraDeRango(int)]/[test-template-invocation:#2] (1 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[method:demasiadosPasajeros()] (2 ms)</li><li>pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest.[engine:junit-jupiter]/[class:pe.edu.ulima.is2.viajes.mutacion.CalculadoraPrecioTest]/[test-template:pasajerosFueraDeRango(int)]/[test-template-invocation:#1] (14 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.25.5 <a href='https://github.com/sponsors/hcoles'>support</a>
+
+</body>
+</html>

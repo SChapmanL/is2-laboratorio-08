@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClienteRepositoryEnMemoria.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Agencia de Viajes - Caso de pruebas y refactoring</a> &gt; <a href="index.source.html" class="el_package">pe.edu.ulima.is2.viajes.repositorio</a> &gt; <span class="el_source">ClienteRepositoryEnMemoria.java</span></div><h1>ClienteRepositoryEnMemoria.java</h1><pre class="source lang-java linenums">package pe.edu.ulima.is2.viajes.repositorio;
+
+import pe.edu.ulima.is2.viajes.modelo.Cliente;
+import pe.edu.ulima.is2.viajes.modelo.TipoDocumento;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+<span class="fc" id="L10">public class ClienteRepositoryEnMemoria implements ClienteRepository {</span>
+
+<span class="fc" id="L12">    private final List&lt;Cliente&gt; clientes = new ArrayList&lt;&gt;();</span>
+
+    @Override
+    public void guardar(Cliente cliente) {
+<span class="fc bfc" id="L16" title="All 2 branches covered.">        clientes.removeIf(c -&gt; c.getTipoDocumento() == cliente.getTipoDocumento()</span>
+<span class="fc bfc" id="L17" title="All 2 branches covered.">                &amp;&amp; c.getNumeroDocumento().equals(cliente.getNumeroDocumento()));</span>
+<span class="fc" id="L18">        clientes.add(cliente);</span>
+<span class="fc" id="L19">    }</span>
+
+    @Override
+    public Optional&lt;Cliente&gt; buscarPorDocumento(TipoDocumento tipo, String numero) {
+<span class="fc" id="L23">        return clientes.stream()</span>
+<span class="fc bfc" id="L24" title="All 4 branches covered.">                .filter(c -&gt; c.getTipoDocumento() == tipo &amp;&amp; c.getNumeroDocumento().equals(numero))</span>
+<span class="fc" id="L25">                .findFirst();</span>
+    }
+
+    @Override
+    public List&lt;Cliente&gt; listar() {
+<span class="fc" id="L30">        return List.copyOf(clientes);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

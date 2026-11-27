@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CalculadoraPrecio.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Agencia de Viajes - Caso de pruebas y refactoring</a> &gt; <a href="index.source.html" class="el_package">pe.edu.ulima.is2.viajes.servicio</a> &gt; <span class="el_source">CalculadoraPrecio.java</span></div><h1>CalculadoraPrecio.java</h1><pre class="source lang-java linenums">package pe.edu.ulima.is2.viajes.servicio;
+
+import pe.edu.ulima.is2.viajes.modelo.CategoriaCliente;
+import pe.edu.ulima.is2.viajes.modelo.PaqueteTuristico;
+import pe.edu.ulima.is2.viajes.modelo.TipoDestino;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDate;
+import java.time.Month;
+
+/** Calcula el monto total a pagar por una reserva. Las reglas están en ENUNCIADO.md (Parte D). */
+<span class="fc" id="L13">public class CalculadoraPrecio {</span>
+
+    static final int MIN_PASAJEROS = 1;
+    static final int MAX_PASAJEROS = 20;
+    static final int RECARGO_TEMPORADA_ALTA = 15;
+    static final int GRUPO_MEDIANO = 4;
+    static final int GRUPO_GRANDE = 8;
+    static final int DESCUENTO_MAXIMO = 15;
+<span class="fc" id="L21">    static final BigDecimal SEGURO_NACIONAL = new BigDecimal(&quot;35.00&quot;);</span>
+<span class="fc" id="L22">    static final BigDecimal SEGURO_INTERNACIONAL = new BigDecimal(&quot;60.00&quot;);</span>
+
+<span class="fc" id="L24">    private static final BigDecimal CIEN = BigDecimal.valueOf(100);</span>
+
+    public BigDecimal calcular(PaqueteTuristico paquete, int pasajeros, CategoriaCliente categoria,
+                               boolean conSeguro) {
+<span class="pc bpc" id="L28" title="1 of 4 branches missed.">        if (pasajeros &lt; MIN_PASAJEROS || pasajeros &gt; MAX_PASAJEROS) {</span>
+<span class="fc" id="L29">            throw new IllegalArgumentException(&quot;La cantidad de pasajeros debe estar entre &quot;</span>
+                    + MIN_PASAJEROS + &quot; y &quot; + MAX_PASAJEROS);
+        }
+<span class="fc" id="L32">        BigDecimal subtotal = paquete.getPrecioPorPersona().multiply(BigDecimal.valueOf(pasajeros));</span>
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        if (esTemporadaAlta(paquete.getFechaSalida())) {</span>
+<span class="fc" id="L34">            subtotal = subtotal.add(porcentaje(subtotal, RECARGO_TEMPORADA_ALTA));</span>
+        }
+
+<span class="fc" id="L37">        int descuento = descuentoPorGrupo(pasajeros) + descuentoPorCategoria(categoria);</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        if (descuento &gt; DESCUENTO_MAXIMO) {</span>
+<span class="fc" id="L39">            descuento = DESCUENTO_MAXIMO;</span>
+        }
+<span class="fc" id="L41">        BigDecimal total = subtotal.subtract(porcentaje(subtotal, descuento));</span>
+
+<span class="fc bfc" id="L43" title="All 2 branches covered.">        if (conSeguro) {</span>
+<span class="fc" id="L44">            total = total.add(costoSeguro(paquete.getTipoDestino()).multiply(BigDecimal.valueOf(pasajeros)));</span>
+        }
+<span class="fc" id="L46">        return total.setScale(2, RoundingMode.HALF_UP);</span>
+    }
+
+    boolean esTemporadaAlta(LocalDate fechaSalida) {
+<span class="fc" id="L50">        Month mes = fechaSalida.getMonth();</span>
+<span class="fc bfc" id="L51" title="All 8 branches covered.">        return mes == Month.DECEMBER || mes == Month.JANUARY || mes == Month.FEBRUARY || mes == Month.JULY;</span>
+    }
+
+    int descuentoPorGrupo(int pasajeros) {
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (pasajeros &gt;= GRUPO_GRANDE) {</span>
+<span class="fc" id="L56">            return 10;</span>
+        }
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        if (pasajeros &gt;= GRUPO_MEDIANO) {</span>
+<span class="fc" id="L59">            return 5;</span>
+        }
+<span class="fc" id="L61">        return 0;</span>
+    }
+
+    int descuentoPorCategoria(CategoriaCliente categoria) {
+<span class="fc bfc" id="L65" title="All 3 branches covered.">        return switch (categoria) {</span>
+<span class="fc" id="L66">            case VIP -&gt; 7;</span>
+<span class="fc" id="L67">            case FRECUENTE -&gt; 3;</span>
+<span class="fc" id="L68">            case REGULAR -&gt; 0;</span>
+        };
+    }
+
+    private BigDecimal costoSeguro(TipoDestino tipoDestino) {
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        return tipoDestino == TipoDestino.NACIONAL ? SEGURO_NACIONAL : SEGURO_INTERNACIONAL;</span>
+    }
+
+    private BigDecimal porcentaje(BigDecimal monto, int porcentaje) {
+<span class="fc" id="L77">        return monto.multiply(BigDecimal.valueOf(porcentaje)).divide(CIEN);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

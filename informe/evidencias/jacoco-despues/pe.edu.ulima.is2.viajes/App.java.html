@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>App.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Agencia de Viajes - Caso de pruebas y refactoring</a> &gt; <a href="index.source.html" class="el_package">pe.edu.ulima.is2.viajes</a> &gt; <span class="el_source">App.java</span></div><h1>App.java</h1><pre class="source lang-java linenums">package pe.edu.ulima.is2.viajes;
+
+import pe.edu.ulima.is2.viajes.integracion.NotificadorConsola;
+import pe.edu.ulima.is2.viajes.integracion.PasarelaPagoSimulada;
+import pe.edu.ulima.is2.viajes.modelo.CategoriaCliente;
+import pe.edu.ulima.is2.viajes.modelo.Cliente;
+import pe.edu.ulima.is2.viajes.modelo.PaqueteTuristico;
+import pe.edu.ulima.is2.viajes.modelo.Reserva;
+import pe.edu.ulima.is2.viajes.modelo.TipoDestino;
+import pe.edu.ulima.is2.viajes.modelo.TipoDocumento;
+import pe.edu.ulima.is2.viajes.reportes.GeneradorComprobante;
+import pe.edu.ulima.is2.viajes.reportes.ReporteVentas;
+import pe.edu.ulima.is2.viajes.repositorio.ClienteRepository;
+import pe.edu.ulima.is2.viajes.repositorio.ClienteRepositoryEnMemoria;
+import pe.edu.ulima.is2.viajes.repositorio.PaqueteRepository;
+import pe.edu.ulima.is2.viajes.repositorio.PaqueteRepositoryEnMemoria;
+import pe.edu.ulima.is2.viajes.repositorio.ReservaRepository;
+import pe.edu.ulima.is2.viajes.repositorio.ReservaRepositoryEnMemoria;
+import pe.edu.ulima.is2.viajes.servicio.CalculadoraPrecio;
+import pe.edu.ulima.is2.viajes.servicio.PoliticaCancelacion;
+import pe.edu.ulima.is2.viajes.servicio.RegistroClienteService;
+import pe.edu.ulima.is2.viajes.servicio.ReservaException;
+import pe.edu.ulima.is2.viajes.servicio.ReservaService;
+import pe.edu.ulima.is2.viajes.servicio.ValidacionException;
+
+import java.math.BigDecimal;
+import java.time.Clock;
+import java.time.LocalDate;
+import java.util.Scanner;
+
+/** Aplicación de consola de la agencia de viajes &quot;ULIMA Tours&quot;. Arma las capas y muestra un menú. */
+<span class="nc" id="L32">public class App {</span>
+
+<span class="nc" id="L34">    private final Clock clock = Clock.systemDefaultZone();</span>
+<span class="nc" id="L35">    private final ClienteRepository clientes = new ClienteRepositoryEnMemoria();</span>
+<span class="nc" id="L36">    private final PaqueteRepository paquetes = new PaqueteRepositoryEnMemoria();</span>
+<span class="nc" id="L37">    private final ReservaRepository reservas = new ReservaRepositoryEnMemoria();</span>
+<span class="nc" id="L38">    private final CalculadoraPrecio calculadora = new CalculadoraPrecio();</span>
+<span class="nc" id="L39">    private final RegistroClienteService registro = new RegistroClienteService(clientes, clock);</span>
+<span class="nc" id="L40">    private final ReservaService reservaService = new ReservaService(clientes, paquetes, reservas, calculadora,</span>
+            new PoliticaCancelacion(), new PasarelaPagoSimulada(), new NotificadorConsola(), clock);
+<span class="nc" id="L42">    private final GeneradorComprobante comprobantes = new GeneradorComprobante();</span>
+<span class="nc" id="L43">    private final ReporteVentas reporte = new ReporteVentas();</span>
+<span class="nc" id="L44">    private final Scanner in = new Scanner(System.in);</span>
+
+    public static void main(String[] args) {
+<span class="nc" id="L47">        App app = new App();</span>
+<span class="nc" id="L48">        app.cargarDatosDeEjemplo();</span>
+<span class="nc" id="L49">        app.ejecutar();</span>
+<span class="nc" id="L50">    }</span>
+
+    private void cargarDatosDeEjemplo() {
+<span class="nc" id="L53">        LocalDate hoy = LocalDate.now(clock);</span>
+<span class="nc" id="L54">        paquetes.guardar(new PaqueteTuristico(&quot;CUS-01&quot;, &quot;Cusco y Machu Picchu&quot;, TipoDestino.NACIONAL,</span>
+<span class="nc" id="L55">                hoy.plusDays(10), 4, new BigDecimal(&quot;1450.00&quot;), 20));</span>
+<span class="nc" id="L56">        paquetes.guardar(new PaqueteTuristico(&quot;ARE-01&quot;, &quot;Arequipa y Colca&quot;, TipoDestino.NACIONAL,</span>
+<span class="nc" id="L57">                hoy.plusDays(20), 3, new BigDecimal(&quot;890.00&quot;), 15));</span>
+<span class="nc" id="L58">        paquetes.guardar(new PaqueteTuristico(&quot;CAN-01&quot;, &quot;Cancún todo incluido&quot;, TipoDestino.INTERNACIONAL,</span>
+<span class="nc" id="L59">                hoy.plusDays(45), 7, new BigDecimal(&quot;3200.00&quot;), 12));</span>
+<span class="nc" id="L60">        paquetes.guardar(new PaqueteTuristico(&quot;MAD-01&quot;, &quot;Madrid y Barcelona&quot;, TipoDestino.INTERNACIONAL,</span>
+<span class="nc" id="L61">                hoy.plusMonths(3), 10, new BigDecimal(&quot;5600.00&quot;), 8));</span>
+<span class="nc" id="L62">        clientes.guardar(new Cliente(TipoDocumento.DNI, &quot;45678912&quot;, &quot;Ana Torres&quot;, &quot;ana@correo.pe&quot;,</span>
+<span class="nc" id="L63">                LocalDate.of(1990, 5, 12), CategoriaCliente.VIP));</span>
+<span class="nc" id="L64">        clientes.guardar(new Cliente(TipoDocumento.DNI, &quot;70123456&quot;, &quot;Luis Quispe&quot;, &quot;luis@correo.pe&quot;,</span>
+<span class="nc" id="L65">                LocalDate.of(2001, 9, 3), CategoriaCliente.REGULAR));</span>
+<span class="nc" id="L66">    }</span>
+
+    private void ejecutar() {
+        while (true) {
+<span class="nc" id="L70">            System.out.println(&quot;&quot;&quot;</span>
+
+                    ===== ULIMA TOURS =====
+                    1. Listar paquetes        5. Reservar paquete
+                    2. Listar clientes        6. Cancelar reserva
+                    3. Registrar cliente      7. Listar reservas
+                    4. Cotizar paquete        8. Emitir comprobante
+                    9. Reporte de ventas del mes
+                    0. Salir&quot;&quot;&quot;);
+<span class="nc" id="L79">            String opcion = leer(&quot;Opción&quot;);</span>
+            try {
+<span class="nc bnc" id="L81" title="All 11 branches missed.">                switch (opcion) {</span>
+<span class="nc" id="L82">                    case &quot;1&quot; -&gt; paquetes.listar().forEach(System.out::println);</span>
+<span class="nc" id="L83">                    case &quot;2&quot; -&gt; clientes.listar().forEach(System.out::println);</span>
+<span class="nc" id="L84">                    case &quot;3&quot; -&gt; registrarCliente();</span>
+<span class="nc" id="L85">                    case &quot;4&quot; -&gt; cotizar();</span>
+<span class="nc" id="L86">                    case &quot;5&quot; -&gt; reservar();</span>
+<span class="nc" id="L87">                    case &quot;6&quot; -&gt; cancelar();</span>
+<span class="nc" id="L88">                    case &quot;7&quot; -&gt; reservas.listar().forEach(System.out::println);</span>
+<span class="nc" id="L89">                    case &quot;8&quot; -&gt; emitirComprobante();</span>
+<span class="nc" id="L90">                    case &quot;9&quot; -&gt; System.out.print(reporte.generar(reservas.listar(),</span>
+<span class="nc" id="L91">                            LocalDate.now(clock).getMonthValue(), LocalDate.now(clock).getYear()));</span>
+                    case &quot;0&quot; -&gt; {
+<span class="nc" id="L93">                        return;</span>
+                    }
+<span class="nc" id="L95">                    default -&gt; System.out.println(&quot;Opción no válida&quot;);</span>
+                }
+<span class="nc" id="L97">            } catch (ValidacionException e) {</span>
+<span class="nc" id="L98">                System.out.println(&quot;Dato inválido (&quot; + e.getCampo() + &quot;): &quot; + e.getMessage());</span>
+<span class="nc" id="L99">            } catch (ReservaException | IllegalArgumentException | IllegalStateException e) {</span>
+<span class="nc" id="L100">                System.out.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L101">            }</span>
+<span class="nc" id="L102">        }</span>
+    }
+
+    private void registrarCliente() {
+<span class="nc" id="L106">        Cliente c = registro.registrar(leer(&quot;Tipo de documento (DNI/PASAPORTE)&quot;), leer(&quot;Número de documento&quot;),</span>
+<span class="nc" id="L107">                leer(&quot;Nombres&quot;), leer(&quot;Correo&quot;), leer(&quot;Fecha de nacimiento (AAAA-MM-DD)&quot;));</span>
+<span class="nc" id="L108">        System.out.println(&quot;Cliente registrado: &quot; + c);</span>
+<span class="nc" id="L109">    }</span>
+
+    private void cotizar() {
+<span class="nc" id="L112">        PaqueteTuristico paquete = paquetes.buscarPorCodigo(leer(&quot;Código de paquete&quot;))</span>
+<span class="nc" id="L113">                .orElseThrow(() -&gt; new ReservaException(&quot;Paquete no encontrado&quot;));</span>
+<span class="nc" id="L114">        int pasajeros = Integer.parseInt(leer(&quot;Pasajeros&quot;));</span>
+<span class="nc" id="L115">        CategoriaCliente categoria = CategoriaCliente.valueOf(leer(&quot;Categoría (REGULAR/FRECUENTE/VIP)&quot;).toUpperCase());</span>
+<span class="nc" id="L116">        boolean seguro = leer(&quot;¿Seguro de cancelación? (s/n)&quot;).equalsIgnoreCase(&quot;s&quot;);</span>
+<span class="nc" id="L117">        System.out.println(&quot;Total: S/ &quot; + calculadora.calcular(paquete, pasajeros, categoria, seguro));</span>
+<span class="nc" id="L118">    }</span>
+
+    private void reservar() {
+<span class="nc" id="L121">        TipoDocumento tipo = TipoDocumento.valueOf(leer(&quot;Tipo de documento (DNI/PASAPORTE)&quot;).toUpperCase());</span>
+<span class="nc" id="L122">        String numero = leer(&quot;Número de documento&quot;);</span>
+<span class="nc" id="L123">        String codigo = leer(&quot;Código de paquete&quot;);</span>
+<span class="nc" id="L124">        int pasajeros = Integer.parseInt(leer(&quot;Pasajeros&quot;));</span>
+<span class="nc" id="L125">        boolean seguro = leer(&quot;¿Seguro de cancelación? (s/n)&quot;).equalsIgnoreCase(&quot;s&quot;);</span>
+<span class="nc" id="L126">        String tarjeta = leer(&quot;Número de tarjeta (16 dígitos)&quot;);</span>
+<span class="nc" id="L127">        System.out.println(&quot;Procesando pago...&quot;);</span>
+<span class="nc" id="L128">        Reserva r = reservaService.reservar(tipo, numero, codigo, pasajeros, seguro, tarjeta);</span>
+<span class="nc" id="L129">        System.out.println(&quot;Reserva confirmada: &quot; + r);</span>
+<span class="nc" id="L130">    }</span>
+
+    private void cancelar() {
+<span class="nc" id="L133">        long id = Long.parseLong(leer(&quot;Id de reserva&quot;));</span>
+<span class="nc" id="L134">        System.out.println(&quot;Procesando...&quot;);</span>
+<span class="nc" id="L135">        BigDecimal reembolso = reservaService.cancelar(id);</span>
+<span class="nc" id="L136">        System.out.println(&quot;Reserva cancelada. Reembolso: S/ &quot; + reembolso);</span>
+<span class="nc" id="L137">    }</span>
+
+    private void emitirComprobante() {
+<span class="nc" id="L140">        Reserva r = reservas.buscarPorId(Long.parseLong(leer(&quot;Id de reserva&quot;)))</span>
+<span class="nc" id="L141">                .orElseThrow(() -&gt; new ReservaException(&quot;Reserva no encontrada&quot;));</span>
+<span class="nc" id="L142">        String tipo = leer(&quot;Tipo (BOLETA/FACTURA)&quot;).toUpperCase();</span>
+<span class="nc" id="L143">        String ruc = null;</span>
+<span class="nc" id="L144">        String razonSocial = null;</span>
+<span class="nc" id="L145">        String direccion = null;</span>
+<span class="nc bnc" id="L146" title="All 2 branches missed.">        if (tipo.equals(&quot;FACTURA&quot;)) {</span>
+<span class="nc" id="L147">            ruc = leer(&quot;RUC&quot;);</span>
+<span class="nc" id="L148">            razonSocial = leer(&quot;Razón social&quot;);</span>
+<span class="nc" id="L149">            direccion = leer(&quot;Dirección fiscal (opcional)&quot;);</span>
+        }
+<span class="nc" id="L151">        System.out.print(comprobantes.generar(r, tipo, ruc, razonSocial, direccion, true, LocalDate.now(clock)));</span>
+<span class="nc" id="L152">    }</span>
+
+    private String leer(String etiqueta) {
+<span class="nc" id="L155">        System.out.print(etiqueta + &quot;: &quot;);</span>
+<span class="nc bnc" id="L156" title="All 2 branches missed.">        return in.hasNextLine() ? in.nextLine().trim() : &quot;0&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

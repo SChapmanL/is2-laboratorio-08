@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GeneradorComprobante.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Agencia de Viajes - Caso de pruebas y refactoring</a> &gt; <a href="index.source.html" class="el_package">pe.edu.ulima.is2.viajes.reportes</a> &gt; <span class="el_source">GeneradorComprobante.java</span></div><h1>GeneradorComprobante.java</h1><pre class="source lang-java linenums">package pe.edu.ulima.is2.viajes.reportes;
+
+import pe.edu.ulima.is2.viajes.modelo.CategoriaCliente;
+import pe.edu.ulima.is2.viajes.modelo.EstadoReserva;
+import pe.edu.ulima.is2.viajes.modelo.Reserva;
+import pe.edu.ulima.is2.viajes.modelo.TipoDestino;
+
+import java.time.LocalDate;
+import java.util.Locale;
+
+/**
+ * Genera el texto del comprobante de pago (boleta o factura) de una reserva.
+ */
+<span class="fc" id="L14">public class GeneradorComprobante {</span>
+
+<span class="fc" id="L16">    private int c = 1;  // correlativo de boletas</span>
+<span class="fc" id="L17">    private int c2 = 1; // correlativo de facturas</span>
+
+    // Genera el comprobante
+    public String generar(Reserva r, String tipo, String ruc, String razonSocial, String direccion,
+                          boolean detalle, LocalDate fecha) {
+<span class="fc" id="L22">        String s = &quot;&quot;;</span>
+        // obtener el total
+<span class="fc" id="L24">        double t = r.getMontoTotal().doubleValue();</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        if (r.getEstado() == EstadoReserva.CANCELADA) {</span>
+<span class="fc" id="L26">            throw new IllegalStateException(&quot;No se emite comprobante de una reserva cancelada&quot;);</span>
+        }
+<span class="fc bfc" id="L28" title="All 2 branches covered.">        if (tipo.equals(&quot;BOLETA&quot;)) {</span>
+            // cabecera
+<span class="fc" id="L30">            s += &quot;========================================\n&quot;;</span>
+<span class="fc" id="L31">            s += &quot;       AGENCIA DE VIAJES ULIMA TOURS\n&quot;;</span>
+<span class="fc" id="L32">            s += &quot;            RUC 20123456789\n&quot;;</span>
+<span class="fc" id="L33">            s += &quot;========================================\n&quot;;</span>
+<span class="fc" id="L34">            s += &quot;BOLETA DE VENTA ELECTRONICA B001-&quot; + String.format(&quot;%06d&quot;, c) + &quot;\n&quot;;</span>
+<span class="fc" id="L35">            c++;</span>
+<span class="fc bfc" id="L36" title="All 2 branches covered.">            s += &quot;Fecha de emision: &quot; + (fecha.getDayOfMonth() &lt; 10 ? &quot;0&quot; : &quot;&quot;) + fecha.getDayOfMonth() + &quot;/&quot;</span>
+<span class="fc bfc" id="L37" title="All 2 branches covered.">                    + (fecha.getMonthValue() &lt; 10 ? &quot;0&quot; : &quot;&quot;) + fecha.getMonthValue() + &quot;/&quot; + fecha.getYear() + &quot;\n&quot;;</span>
+<span class="fc" id="L38">            s += &quot;Cliente: &quot; + r.getCliente().getNombres() + &quot;\n&quot;;</span>
+            // si el monto supera 700 se debe mostrar el documento del cliente
+<span class="fc bfc" id="L40" title="All 2 branches covered.">            if (t &gt; 700) {</span>
+<span class="fc" id="L41">                s += &quot;Documento: &quot; + r.getCliente().getTipoDocumento() + &quot; &quot;</span>
+<span class="fc" id="L42">                        + r.getCliente().getNumeroDocumento() + &quot;\n&quot;;</span>
+            }
+<span class="fc" id="L44">            s += &quot;----------------------------------------\n&quot;;</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">            if (detalle) {</span>
+                // detalle del paquete
+<span class="fc" id="L47">                s += &quot;Paquete: &quot; + r.getPaquete().getCodigo() + &quot; - &quot; + r.getPaquete().getDestino() + &quot;\n&quot;;</span>
+<span class="pc bpc" id="L48" title="1 of 2 branches missed.">                s += &quot;Salida: &quot; + (r.getPaquete().getFechaSalida().getDayOfMonth() &lt; 10 ? &quot;0&quot; : &quot;&quot;)</span>
+<span class="fc" id="L49">                        + r.getPaquete().getFechaSalida().getDayOfMonth() + &quot;/&quot;</span>
+<span class="pc bpc" id="L50" title="1 of 2 branches missed.">                        + (r.getPaquete().getFechaSalida().getMonthValue() &lt; 10 ? &quot;0&quot; : &quot;&quot;)</span>
+<span class="fc" id="L51">                        + r.getPaquete().getFechaSalida().getMonthValue() + &quot;/&quot;</span>
+<span class="fc" id="L52">                        + r.getPaquete().getFechaSalida().getYear() + &quot; (&quot; + r.getPaquete().getDuracionDias()</span>
+                        + &quot; dias)\n&quot;;
+<span class="fc" id="L54">                s += &quot;Pasajeros: &quot; + r.getPasajeros() + &quot; x S/ &quot;</span>
+<span class="fc" id="L55">                        + String.format(Locale.US, &quot;%.2f&quot;, r.getPaquete().getPrecioPorPersona().doubleValue()) + &quot;\n&quot;;</span>
+<span class="pc bpc" id="L56" title="1 of 2 branches missed.">                if (r.isSeguroCancelacion()) {</span>
+<span class="fc" id="L57">                    s += &quot;Incluye seguro de cancelacion\n&quot;;</span>
+                }
+<span class="fc" id="L59">                s += &quot;----------------------------------------\n&quot;;</span>
+            }
+<span class="fc" id="L61">            s += &quot;TOTAL: S/ &quot; + String.format(Locale.US, &quot;%.2f&quot;, t) + &quot;\n&quot;;</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        } else if (tipo.equals(&quot;FACTURA&quot;)) {</span>
+            // validar ruc
+<span class="fc bfc" id="L64" title="All 8 branches covered.">            if (ruc == null || ruc.length() != 11 || !(ruc.startsWith(&quot;10&quot;) || ruc.startsWith(&quot;20&quot;))) {</span>
+<span class="fc" id="L65">                throw new IllegalArgumentException(&quot;RUC invalido&quot;);</span>
+            }
+<span class="fc bfc" id="L67" title="All 4 branches covered.">            if (razonSocial == null || razonSocial.trim().isEmpty()) {</span>
+<span class="fc" id="L68">                throw new IllegalArgumentException(&quot;La razon social es obligatoria&quot;);</span>
+            }
+            // cabecera
+<span class="fc" id="L71">            s += &quot;========================================\n&quot;;</span>
+<span class="fc" id="L72">            s += &quot;       AGENCIA DE VIAJES ULIMA TOURS\n&quot;;</span>
+<span class="fc" id="L73">            s += &quot;            RUC 20123456789\n&quot;;</span>
+<span class="fc" id="L74">            s += &quot;========================================\n&quot;;</span>
+<span class="fc" id="L75">            s += &quot;FACTURA ELECTRONICA F001-&quot; + String.format(&quot;%06d&quot;, c2) + &quot;\n&quot;;</span>
+<span class="fc" id="L76">            c2++;</span>
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">            s += &quot;Fecha de emision: &quot; + (fecha.getDayOfMonth() &lt; 10 ? &quot;0&quot; : &quot;&quot;) + fecha.getDayOfMonth() + &quot;/&quot;</span>
+<span class="pc bpc" id="L78" title="1 of 2 branches missed.">                    + (fecha.getMonthValue() &lt; 10 ? &quot;0&quot; : &quot;&quot;) + fecha.getMonthValue() + &quot;/&quot; + fecha.getYear() + &quot;\n&quot;;</span>
+<span class="fc" id="L79">            s += &quot;Senor(es): &quot; + razonSocial.trim() + &quot;\n&quot;;</span>
+<span class="fc" id="L80">            s += &quot;RUC: &quot; + ruc + &quot;\n&quot;;</span>
+<span class="fc bfc" id="L81" title="All 4 branches covered.">            if (direccion != null &amp;&amp; !direccion.trim().isEmpty()) {</span>
+<span class="fc" id="L82">                s += &quot;Direccion: &quot; + direccion.trim() + &quot;\n&quot;;</span>
+            }
+<span class="fc" id="L84">            s += &quot;----------------------------------------\n&quot;;</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">            if (detalle) {</span>
+                // detalle del paquete
+<span class="fc" id="L87">                s += &quot;Paquete: &quot; + r.getPaquete().getCodigo() + &quot; - &quot; + r.getPaquete().getDestino() + &quot;\n&quot;;</span>
+<span class="pc bpc" id="L88" title="1 of 2 branches missed.">                s += &quot;Salida: &quot; + (r.getPaquete().getFechaSalida().getDayOfMonth() &lt; 10 ? &quot;0&quot; : &quot;&quot;)</span>
+<span class="fc" id="L89">                        + r.getPaquete().getFechaSalida().getDayOfMonth() + &quot;/&quot;</span>
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">                        + (r.getPaquete().getFechaSalida().getMonthValue() &lt; 10 ? &quot;0&quot; : &quot;&quot;)</span>
+<span class="fc" id="L91">                        + r.getPaquete().getFechaSalida().getMonthValue() + &quot;/&quot;</span>
+<span class="fc" id="L92">                        + r.getPaquete().getFechaSalida().getYear() + &quot; (&quot; + r.getPaquete().getDuracionDias()</span>
+                        + &quot; dias)\n&quot;;
+<span class="fc" id="L94">                s += &quot;Pasajeros: &quot; + r.getPasajeros() + &quot; x S/ &quot;</span>
+<span class="fc" id="L95">                        + String.format(Locale.US, &quot;%.2f&quot;, r.getPaquete().getPrecioPorPersona().doubleValue()) + &quot;\n&quot;;</span>
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">                if (r.isSeguroCancelacion()) {</span>
+<span class="fc" id="L97">                    s += &quot;Incluye seguro de cancelacion\n&quot;;</span>
+                }
+<span class="fc" id="L99">                s += &quot;----------------------------------------\n&quot;;</span>
+            }
+            // los paquetes internacionales son exportacion de servicios y no pagan IGV
+<span class="fc bfc" id="L102" title="All 2 branches covered.">            if (r.getPaquete().getTipoDestino() == TipoDestino.INTERNACIONAL) {</span>
+<span class="fc" id="L103">                s += &quot;OP. EXONERADA: S/ &quot; + String.format(Locale.US, &quot;%.2f&quot;, t) + &quot;\n&quot;;</span>
+<span class="fc" id="L104">                s += &quot;IGV (18%): S/ &quot; + String.format(Locale.US, &quot;%.2f&quot;, 0.0) + &quot;\n&quot;;</span>
+            } else {
+<span class="fc" id="L106">                double b = t / 1.18;</span>
+<span class="fc" id="L107">                double i = t - b;</span>
+<span class="fc" id="L108">                s += &quot;OP. GRAVADA: S/ &quot; + String.format(Locale.US, &quot;%.2f&quot;, b) + &quot;\n&quot;;</span>
+<span class="fc" id="L109">                s += &quot;IGV (18%): S/ &quot; + String.format(Locale.US, &quot;%.2f&quot;, i) + &quot;\n&quot;;</span>
+            }
+<span class="fc" id="L111">            s += &quot;TOTAL: S/ &quot; + String.format(Locale.US, &quot;%.2f&quot;, t) + &quot;\n&quot;;</span>
+        } else {
+<span class="fc" id="L113">            throw new IllegalArgumentException(&quot;Tipo de comprobante desconocido: &quot; + tipo);</span>
+        }
+        // pie
+<span class="fc" id="L116">        s += &quot;========================================\n&quot;;</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">        if (r.getCliente().getCategoria() == CategoriaCliente.VIP) {</span>
+<span class="fc" id="L118">            s += &quot;Gracias por ser cliente VIP!\n&quot;;</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">        } else if (r.getCliente().getCategoria() == CategoriaCliente.FRECUENTE) {</span>
+<span class="fc" id="L120">            s += &quot;Gracias por viajar nuevamente con nosotros\n&quot;;</span>
+        } else {
+<span class="fc" id="L122">            s += &quot;Gracias por su preferencia\n&quot;;</span>
+        }
+<span class="fc" id="L124">        return s;</span>
+    }
+
+    // formato antiguo de comprobante (ya no se usa, pero lo dejamos por si acaso)
+    private String formatoAntiguo(Reserva r) {
+<span class="nc" id="L129">        String s = &quot;COMPROBANTE\n&quot;;</span>
+<span class="nc" id="L130">        s += r.getCliente().getNombres() + &quot;\n&quot;;</span>
+<span class="nc" id="L131">        s += &quot;S/ &quot; + r.getMontoTotal() + &quot;\n&quot;;</span>
+<span class="nc" id="L132">        return s;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

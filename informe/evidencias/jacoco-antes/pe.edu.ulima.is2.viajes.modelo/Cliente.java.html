@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Cliente.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Agencia de Viajes - Caso de pruebas y refactoring</a> &gt; <a href="index.source.html" class="el_package">pe.edu.ulima.is2.viajes.modelo</a> &gt; <span class="el_source">Cliente.java</span></div><h1>Cliente.java</h1><pre class="source lang-java linenums">package pe.edu.ulima.is2.viajes.modelo;
+
+import java.time.LocalDate;
+import java.util.Objects;
+
+/** Cliente titular de una reserva. */
+public class Cliente {
+
+    private final TipoDocumento tipoDocumento;
+    private final String numeroDocumento;
+    private final String nombres;
+    private final String email;
+    private final LocalDate fechaNacimiento;
+    private CategoriaCliente categoria;
+
+    public Cliente(TipoDocumento tipoDocumento, String numeroDocumento, String nombres,
+<span class="fc" id="L17">                   String email, LocalDate fechaNacimiento, CategoriaCliente categoria) {</span>
+<span class="fc" id="L18">        this.tipoDocumento = Objects.requireNonNull(tipoDocumento);</span>
+<span class="fc" id="L19">        this.numeroDocumento = Objects.requireNonNull(numeroDocumento);</span>
+<span class="fc" id="L20">        this.nombres = Objects.requireNonNull(nombres);</span>
+<span class="fc" id="L21">        this.email = Objects.requireNonNull(email);</span>
+<span class="fc" id="L22">        this.fechaNacimiento = fechaNacimiento;</span>
+<span class="fc" id="L23">        this.categoria = Objects.requireNonNull(categoria);</span>
+<span class="fc" id="L24">    }</span>
+
+    public TipoDocumento getTipoDocumento() {
+<span class="fc" id="L27">        return tipoDocumento;</span>
+    }
+
+    public String getNumeroDocumento() {
+<span class="fc" id="L31">        return numeroDocumento;</span>
+    }
+
+    public String getNombres() {
+<span class="fc" id="L35">        return nombres;</span>
+    }
+
+    public String getEmail() {
+<span class="nc" id="L39">        return email;</span>
+    }
+
+    public LocalDate getFechaNacimiento() {
+<span class="nc" id="L43">        return fechaNacimiento;</span>
+    }
+
+    public CategoriaCliente getCategoria() {
+<span class="fc" id="L47">        return categoria;</span>
+    }
+
+    public void setCategoria(CategoriaCliente categoria) {
+<span class="nc" id="L51">        this.categoria = Objects.requireNonNull(categoria);</span>
+<span class="nc" id="L52">    }</span>
+
+    @Override
+    public String toString() {
+<span class="nc" id="L56">        return tipoDocumento + &quot; &quot; + numeroDocumento + &quot; - &quot; + nombres + &quot; (&quot; + categoria + &quot;)&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

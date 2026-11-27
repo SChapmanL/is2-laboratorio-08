@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReporteVentas.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Agencia de Viajes - Caso de pruebas y refactoring</a> &gt; <a href="index.source.html" class="el_package">pe.edu.ulima.is2.viajes.reportes</a> &gt; <span class="el_source">ReporteVentas.java</span></div><h1>ReporteVentas.java</h1><pre class="source lang-java linenums">package pe.edu.ulima.is2.viajes.reportes;
+
+import pe.edu.ulima.is2.viajes.modelo.EstadoReserva;
+import pe.edu.ulima.is2.viajes.modelo.Reserva;
+import pe.edu.ulima.is2.viajes.modelo.TipoDestino;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * Reporte mensual de ventas de la agencia.
+ */
+<span class="fc" id="L15">public class ReporteVentas {</span>
+
+    public String generar(List&lt;Reserva&gt; lista, int mes, int anio) {
+<span class="fc bfc" id="L18" title="All 2 branches covered.">        String rep = &quot;REPORTE DE VENTAS &quot; + (mes &lt; 10 ? &quot;0&quot; : &quot;&quot;) + mes + &quot;/&quot; + anio + &quot;\n&quot;;</span>
+<span class="fc" id="L19">        rep += &quot;----------------------------------------\n&quot;;</span>
+
+        // ventas nacionales
+<span class="fc" id="L22">        double tn = 0;</span>
+<span class="fc" id="L23">        int cn = 0;</span>
+<span class="fc" id="L24">        int pn = 0;</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        for (Reserva x : lista) {</span>
+<span class="fc bfc" id="L26" title="All 4 branches covered.">            if (x.getEstado() == EstadoReserva.CONFIRMADA &amp;&amp; x.getFechaReserva().getMonthValue() == mes</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">                    &amp;&amp; x.getFechaReserva().getYear() == anio) {</span>
+<span class="fc bfc" id="L28" title="All 2 branches covered.">                if (x.getPaquete().getTipoDestino() == TipoDestino.NACIONAL) {</span>
+<span class="fc" id="L29">                    tn = tn + x.getMontoTotal().doubleValue();</span>
+<span class="fc" id="L30">                    cn++;</span>
+<span class="fc" id="L31">                    pn = pn + x.getPasajeros();</span>
+                }
+            }
+<span class="fc" id="L34">        }</span>
+<span class="fc" id="L35">        rep += &quot;Nacional:      &quot; + cn + &quot; reservas, &quot; + pn + &quot; pasajeros, S/ &quot;</span>
+<span class="fc" id="L36">                + String.format(Locale.US, &quot;%.2f&quot;, tn) + &quot;\n&quot;;</span>
+
+        // ventas internacionales
+<span class="fc" id="L39">        double ti = 0;</span>
+<span class="fc" id="L40">        int ci = 0;</span>
+<span class="fc" id="L41">        int pi = 0;</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">        for (Reserva x : lista) {</span>
+<span class="fc bfc" id="L43" title="All 4 branches covered.">            if (x.getEstado() == EstadoReserva.CONFIRMADA &amp;&amp; x.getFechaReserva().getMonthValue() == mes</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">                    &amp;&amp; x.getFechaReserva().getYear() == anio) {</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">                if (x.getPaquete().getTipoDestino() == TipoDestino.INTERNACIONAL) {</span>
+<span class="fc" id="L46">                    ti = ti + x.getMontoTotal().doubleValue();</span>
+<span class="fc" id="L47">                    ci++;</span>
+<span class="fc" id="L48">                    pi = pi + x.getPasajeros();</span>
+                }
+            }
+<span class="fc" id="L51">        }</span>
+<span class="fc" id="L52">        rep += &quot;Internacional: &quot; + ci + &quot; reservas, &quot; + pi + &quot; pasajeros, S/ &quot;</span>
+<span class="fc" id="L53">                + String.format(Locale.US, &quot;%.2f&quot;, ti) + &quot;\n&quot;;</span>
+<span class="fc" id="L54">        rep += &quot;TOTAL:         &quot; + (cn + ci) + &quot; reservas, &quot; + (pn + pi) + &quot; pasajeros, S/ &quot;</span>
+<span class="fc" id="L55">                + String.format(Locale.US, &quot;%.2f&quot;, tn + ti) + &quot;\n&quot;;</span>
+
+        // comision para los vendedores segun el total vendido
+        double com;
+<span class="fc bfc" id="L59" title="All 2 branches covered.">        if (tn + ti &gt; 50000) {</span>
+<span class="fc" id="L60">            com = (tn + ti) * 0.05;</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">        } else if (tn + ti &gt; 20000) {</span>
+<span class="fc" id="L62">            com = (tn + ti) * 0.03;</span>
+        } else {
+<span class="fc" id="L64">            com = (tn + ti) * 0.01;</span>
+        }
+<span class="fc" id="L66">        rep += &quot;Comision vendedores: S/ &quot; + String.format(Locale.US, &quot;%.2f&quot;, com) + &quot;\n&quot;;</span>
+
+        // destino mas vendido (por pasajeros)
+<span class="fc" id="L69">        Map&lt;String, Integer&gt; m = new TreeMap&lt;&gt;();</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        for (Reserva x : lista) {</span>
+<span class="fc bfc" id="L71" title="All 4 branches covered.">            if (x.getEstado() == EstadoReserva.CONFIRMADA &amp;&amp; x.getFechaReserva().getMonthValue() == mes</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">                    &amp;&amp; x.getFechaReserva().getYear() == anio) {</span>
+<span class="fc" id="L73">                String d = x.getPaquete().getDestino();</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">                if (m.containsKey(d)) {</span>
+<span class="fc" id="L75">                    m.put(d, m.get(d) + x.getPasajeros());</span>
+                } else {
+<span class="fc" id="L77">                    m.put(d, x.getPasajeros());</span>
+                }
+            }
+<span class="fc" id="L80">        }</span>
+<span class="fc" id="L81">        String top = &quot;-&quot;;</span>
+<span class="fc" id="L82">        int max = 0;</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">        for (String k : m.keySet()) {</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">            if (m.get(k) &gt; max) {</span>
+<span class="fc" id="L85">                max = m.get(k);</span>
+<span class="fc" id="L86">                top = k;</span>
+            }
+<span class="fc" id="L88">        }</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">        rep += &quot;Destino mas vendido: &quot; + top + (max &gt; 0 ? &quot; (&quot; + max + &quot; pasajeros)&quot; : &quot;&quot;) + &quot;\n&quot;;</span>
+<span class="fc" id="L90">        return rep;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

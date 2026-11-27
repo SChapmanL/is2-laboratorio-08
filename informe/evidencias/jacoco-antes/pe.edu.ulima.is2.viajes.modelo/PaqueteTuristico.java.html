@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PaqueteTuristico.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Agencia de Viajes - Caso de pruebas y refactoring</a> &gt; <a href="index.source.html" class="el_package">pe.edu.ulima.is2.viajes.modelo</a> &gt; <span class="el_source">PaqueteTuristico.java</span></div><h1>PaqueteTuristico.java</h1><pre class="source lang-java linenums">package pe.edu.ulima.is2.viajes.modelo;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.Objects;
+
+/** Paquete turístico ofrecido por la agencia: destino, salida, precio por persona y cupos. */
+public class PaqueteTuristico {
+
+    private final String codigo;
+    private final String destino;
+    private final TipoDestino tipoDestino;
+    private final LocalDate fechaSalida;
+    private final int duracionDias;
+    private final BigDecimal precioPorPersona;
+    private int cuposDisponibles;
+
+    public PaqueteTuristico(String codigo, String destino, TipoDestino tipoDestino, LocalDate fechaSalida,
+<span class="fc" id="L19">                            int duracionDias, BigDecimal precioPorPersona, int cuposDisponibles) {</span>
+<span class="pc bpc" id="L20" title="1 of 2 branches missed.">        if (cuposDisponibles &lt; 0) {</span>
+<span class="nc" id="L21">            throw new IllegalArgumentException(&quot;Los cupos no pueden ser negativos&quot;);</span>
+        }
+<span class="fc" id="L23">        this.codigo = Objects.requireNonNull(codigo);</span>
+<span class="fc" id="L24">        this.destino = Objects.requireNonNull(destino);</span>
+<span class="fc" id="L25">        this.tipoDestino = Objects.requireNonNull(tipoDestino);</span>
+<span class="fc" id="L26">        this.fechaSalida = Objects.requireNonNull(fechaSalida);</span>
+<span class="fc" id="L27">        this.duracionDias = duracionDias;</span>
+<span class="fc" id="L28">        this.precioPorPersona = Objects.requireNonNull(precioPorPersona);</span>
+<span class="fc" id="L29">        this.cuposDisponibles = cuposDisponibles;</span>
+<span class="fc" id="L30">    }</span>
+
+    public String getCodigo() {
+<span class="fc" id="L33">        return codigo;</span>
+    }
+
+    public String getDestino() {
+<span class="fc" id="L37">        return destino;</span>
+    }
+
+    public TipoDestino getTipoDestino() {
+<span class="fc" id="L41">        return tipoDestino;</span>
+    }
+
+    public LocalDate getFechaSalida() {
+<span class="fc" id="L45">        return fechaSalida;</span>
+    }
+
+    public int getDuracionDias() {
+<span class="fc" id="L49">        return duracionDias;</span>
+    }
+
+    public BigDecimal getPrecioPorPersona() {
+<span class="fc" id="L53">        return precioPorPersona;</span>
+    }
+
+    public int getCuposDisponibles() {
+<span class="fc" id="L57">        return cuposDisponibles;</span>
+    }
+
+    public boolean tieneCupos(int cantidad) {
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">        return cuposDisponibles &gt;= cantidad;</span>
+    }
+
+    public void reservarCupos(int cantidad) {
+<span class="pc bpc" id="L65" title="1 of 2 branches missed.">        if (!tieneCupos(cantidad)) {</span>
+<span class="nc" id="L66">            throw new IllegalStateException(&quot;No hay cupos suficientes en &quot; + codigo);</span>
+        }
+<span class="fc" id="L68">        cuposDisponibles -= cantidad;</span>
+<span class="fc" id="L69">    }</span>
+
+    public void liberarCupos(int cantidad) {
+<span class="nc" id="L72">        cuposDisponibles += cantidad;</span>
+<span class="nc" id="L73">    }</span>
+
+    @Override
+    public String toString() {
+<span class="nc" id="L77">        return codigo + &quot; - &quot; + destino + &quot; (&quot; + tipoDestino + &quot;), sale &quot; + fechaSalida</span>
+                + &quot;, &quot; + duracionDias + &quot; días, S/ &quot; + precioPorPersona + &quot; p.p., cupos: &quot; + cuposDisponibles;
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

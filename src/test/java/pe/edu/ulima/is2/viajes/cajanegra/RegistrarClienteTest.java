@@ -51,7 +51,7 @@ class RegistrarClienteTest {
     // ------------------------------------------------------------------ casos válidos
 
     @Test
-    @DisplayName("CN01 - V1, V3, V5, V8, V10, V13, V16: DNI válido con datos típicos")
+    @DisplayName("CN01 - V1, V3, V5, V8, V9, V10, V13, V14: DNI válido con datos típicos")
     void cn01RegistroDni() {
         Cliente cliente = servicio.registrar("DNI", "45678912", "Ana Torres", "ana@correo.pe", "1990-05-12");
 
@@ -65,7 +65,7 @@ class RegistrarClienteTest {
     }
 
     @Test
-    @DisplayName("CN02 - V2, V4, V6, V7, V8, V9, V11, V12, V14: pasaporte en minúsculas, espacios, tildes y mayúsculas en el correo")
+    @DisplayName("CN02 - V2, V4, V5, V6, V7, V8, V9, V11, V12, V13, V14: pasaporte en minúsculas, espacios, tildes y mayúsculas en el correo")
     void cn02RegistroPasaporteNormalizaDatos() {
         Cliente cliente = servicio.registrar(" pasaporte ", "  ab12cd34  ", "  José Ñúñez Müller ",
                 " JOSE.Nunez@Mail.COM.PE ", "1985-01-02");
