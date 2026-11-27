@@ -42,6 +42,7 @@ import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.when;
@@ -372,6 +373,52 @@ class ReservaServiceTest {
         assertEquals(new BigDecimal("2531.84"), reembolso);
         assertEquals(EstadoReserva.CANCELADA, reserva.getEstado());
         assertEquals(10, paquete.getCuposDisponibles());
+    }
+
+    // ================================================================== agregados en D5
+
+    /**
+     * D5: PIT mostró que si se BORRA la llamada paqueteRepository.guardar(paquete) ninguna prueba falla,
+     * porque el paquete es el mismo objeto en memoria. Programamos guardar() con doAnswer para que
+     * "tome una foto" de los cupos en el momento de persistir y comprobamos ese estado.
+     */
+    @Test
+    @DisplayName("MK20 - RN7 (D5): al reservar, el paquete se persiste con los cupos ya descontados")
+    void reservarPersisteLosCupos() {
+        int[] cuposPersistidos = {-1};
+        when(clienteRepository.buscarPorDocumento(TipoDocumento.DNI, "45678912")).thenReturn(Optional.of(cliente));
+        when(paqueteRepository.buscarPorCodigo("CUS-01")).thenReturn(Optional.of(paquete));
+        when(calculadoraPrecio.calcular(paquete, 2, CategoriaCliente.FRECUENTE, false))
+                .thenReturn(new BigDecimal("2813.00"));
+        when(pasarelaPago.cobrar(TARJETA, new BigDecimal("2813.00"))).thenReturn(ResultadoPago.aprobado("AUT123"));
+        when(reservaRepository.guardar(any(Reserva.class))).thenAnswer(inv -> inv.getArgument(0));
+        doAnswer(inv -> {
+            cuposPersistidos[0] = inv.<PaqueteTuristico>getArgument(0).getCuposDisponibles();
+            return null;
+        }).when(paqueteRepository).guardar(any(PaqueteTuristico.class));
+
+        service.reservar(TipoDocumento.DNI, "45678912", "CUS-01", 2, false, TARJETA);
+
+        assertEquals(8, cuposPersistidos[0]);
+    }
+
+    @Test
+    @DisplayName("MK21 - RN13 (D5): al cancelar, el paquete se persiste con los cupos liberados")
+    void cancelarPersisteLosCupos() {
+        int[] cuposPersistidos = {-1};
+        Reserva reserva = reservaConfirmada();
+        when(reservaRepository.buscarPorId(5L)).thenReturn(Optional.of(reserva));
+        when(politicaCancelacion.porcentajeReembolso(reserva, HOY)).thenReturn(50);
+        when(pasarelaPago.reembolsar("AUT123", new BigDecimal("1406.58")))
+                .thenReturn(ResultadoPago.aprobado("R-AUT123"));
+        doAnswer(inv -> {
+            cuposPersistidos[0] = inv.<PaqueteTuristico>getArgument(0).getCuposDisponibles();
+            return null;
+        }).when(paqueteRepository).guardar(any(PaqueteTuristico.class));
+
+        service.cancelar(5L);
+
+        assertEquals(10, cuposPersistidos[0]);
     }
 
     /**
