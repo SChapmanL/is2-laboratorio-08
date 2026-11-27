@@ -14,9 +14,16 @@ import java.util.TreeMap;
  */
 public class ReporteVentas {
 
+    static final String LINEA_SIMPLE = "----------------------------------------\n";
+    static final double UMBRAL_COMISION_ALTA = 50000;
+    static final double UMBRAL_COMISION_MEDIA = 20000;
+    static final double TASA_COMISION_ALTA = 0.05;
+    static final double TASA_COMISION_MEDIA = 0.03;
+    static final double TASA_COMISION_BASE = 0.01;
+
     public String generar(List<Reserva> lista, int mes, int anio) {
         String rep = "REPORTE DE VENTAS " + (mes < 10 ? "0" : "") + mes + "/" + anio + "\n";
-        rep += "----------------------------------------\n";
+        rep += LINEA_SIMPLE;
 
         // ventas nacionales
         double tn = 0;
@@ -62,12 +69,12 @@ public class ReporteVentas {
 
     // comision para los vendedores segun el total vendido
     private double calcularComision(double totalVendido) {
-        if (totalVendido > 50000) {
-            return totalVendido * 0.05;
-        } else if (totalVendido > 20000) {
-            return totalVendido * 0.03;
+        if (totalVendido > UMBRAL_COMISION_ALTA) {
+            return totalVendido * TASA_COMISION_ALTA;
+        } else if (totalVendido > UMBRAL_COMISION_MEDIA) {
+            return totalVendido * TASA_COMISION_MEDIA;
         }
-        return totalVendido * 0.01;
+        return totalVendido * TASA_COMISION_BASE;
     }
 
     // destino mas vendido (por pasajeros); en empate gana el primero en orden alfabetico

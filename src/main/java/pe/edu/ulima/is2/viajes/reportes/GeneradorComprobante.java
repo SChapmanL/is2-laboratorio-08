@@ -14,6 +14,15 @@ import java.util.Locale;
  */
 public class GeneradorComprobante {
 
+    static final String LINEA_DOBLE = "========================================\n";
+    static final String LINEA_SIMPLE = "----------------------------------------\n";
+    static final String RUC_AGENCIA = "20123456789";
+    static final double MONTO_MINIMO_PARA_MOSTRAR_DOCUMENTO = 700;
+    static final double FACTOR_IGV = 1.18;
+    static final int LONGITUD_RUC = 11;
+    static final String PREFIJO_RUC_PERSONA_NATURAL = "10";
+    static final String PREFIJO_RUC_EMPRESA = "20";
+
     private int c = 1;  // correlativo de boletas
     private int c2 = 1; // correlativo de facturas
 
@@ -30,12 +39,12 @@ public class GeneradorComprobante {
             s += cabecera("BOLETA DE VENTA ELECTRONICA B001-", c, fecha);
             c++;
             s += "Cliente: " + r.getCliente().getNombres() + "\n";
-            // si el monto supera 700 se debe mostrar el documento del cliente
-            if (t > 700) {
+            // si el monto supera el minimo se debe mostrar el documento del cliente
+            if (t > MONTO_MINIMO_PARA_MOSTRAR_DOCUMENTO) {
                 s += "Documento: " + r.getCliente().getTipoDocumento() + " "
                         + r.getCliente().getNumeroDocumento() + "\n";
             }
-            s += "----------------------------------------\n";
+            s += LINEA_SIMPLE;
             if (detalle) {
                 s += detallePaquete(r);
             }
@@ -49,7 +58,7 @@ public class GeneradorComprobante {
             if (direccion != null && !direccion.trim().isEmpty()) {
                 s += "Direccion: " + direccion.trim() + "\n";
             }
-            s += "----------------------------------------\n";
+            s += LINEA_SIMPLE;
             if (detalle) {
                 s += detallePaquete(r);
             }
@@ -63,7 +72,8 @@ public class GeneradorComprobante {
     }
 
     private void validarDatosFactura(String ruc, String razonSocial) {
-        if (ruc == null || ruc.length() != 11 || !(ruc.startsWith("10") || ruc.startsWith("20"))) {
+        if (ruc == null || ruc.length() != LONGITUD_RUC
+                || !(ruc.startsWith(PREFIJO_RUC_PERSONA_NATURAL) || ruc.startsWith(PREFIJO_RUC_EMPRESA))) {
             throw new IllegalArgumentException("RUC invalido");
         }
         if (razonSocial == null || razonSocial.trim().isEmpty()) {
@@ -72,10 +82,10 @@ public class GeneradorComprobante {
     }
 
     private String cabecera(String tituloComprobante, int correlativo, LocalDate fechaEmision) {
-        String cabecera = "========================================\n";
+        String cabecera = LINEA_DOBLE;
         cabecera += "       AGENCIA DE VIAJES ULIMA TOURS\n";
-        cabecera += "            RUC 20123456789\n";
-        cabecera += "========================================\n";
+        cabecera += "            RUC " + RUC_AGENCIA + "\n";
+        cabecera += LINEA_DOBLE;
         cabecera += tituloComprobante + String.format("%06d", correlativo) + "\n";
         cabecera += "Fecha de emision: " + formatearFecha(fechaEmision) + "\n";
         return cabecera;
@@ -91,7 +101,7 @@ public class GeneradorComprobante {
         if (reserva.isSeguroCancelacion()) {
             detalle += "Incluye seguro de cancelacion\n";
         }
-        detalle += "----------------------------------------\n";
+        detalle += LINEA_SIMPLE;
         return detalle;
     }
 
@@ -101,14 +111,14 @@ public class GeneradorComprobante {
             return "OP. EXONERADA: S/ " + formatearMonto(total) + "\n"
                     + "IGV (18%): S/ " + formatearMonto(0.0) + "\n";
         }
-        double baseImponible = total / 1.18;
+        double baseImponible = total / FACTOR_IGV;
         double igv = total - baseImponible;
         return "OP. GRAVADA: S/ " + formatearMonto(baseImponible) + "\n"
                 + "IGV (18%): S/ " + formatearMonto(igv) + "\n";
     }
 
     private String pie(CategoriaCliente categoria) {
-        String pie = "========================================\n";
+        String pie = LINEA_DOBLE;
         if (categoria == CategoriaCliente.VIP) {
             pie += "Gracias por ser cliente VIP!\n";
         } else if (categoria == CategoriaCliente.FRECUENTE) {
