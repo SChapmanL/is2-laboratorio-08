@@ -21,40 +21,42 @@ public class ReporteVentas {
     static final double TASA_COMISION_MEDIA = 0.03;
     static final double TASA_COMISION_BASE = 0.01;
 
-    public String generar(List<Reserva> lista, int mes, int anio) {
-        String rep = "REPORTE DE VENTAS " + (mes < 10 ? "0" : "") + mes + "/" + anio + "\n";
-        rep += LINEA_SIMPLE;
+    public String generar(List<Reserva> reservas, int mes, int anio) {
+        String reporte = "REPORTE DE VENTAS " + (mes < 10 ? "0" : "") + mes + "/" + anio + "\n";
+        reporte += LINEA_SIMPLE;
 
-        // ventas nacionales
-        double tn = 0;
-        int cn = 0;
-        int pn = 0;
-        for (Reserva x : lista) {
-            if (esVentaDelMes(x, mes, anio) && x.getPaquete().getTipoDestino() == TipoDestino.NACIONAL) {
-                tn = tn + x.getMontoTotal().doubleValue();
-                cn++;
-                pn = pn + x.getPasajeros();
+        double totalNacional = 0;
+        int reservasNacionales = 0;
+        int pasajerosNacionales = 0;
+        for (Reserva reserva : reservas) {
+            if (esVentaDelMes(reserva, mes, anio) && reserva.getPaquete().getTipoDestino() == TipoDestino.NACIONAL) {
+                totalNacional = totalNacional + reserva.getMontoTotal().doubleValue();
+                reservasNacionales++;
+                pasajerosNacionales = pasajerosNacionales + reserva.getPasajeros();
             }
         }
-        rep += lineaResumen("Nacional:      ", cn, pn, tn);
+        reporte += lineaResumen("Nacional:      ", reservasNacionales, pasajerosNacionales, totalNacional);
 
-        // ventas internacionales
-        double ti = 0;
-        int ci = 0;
-        int pi = 0;
-        for (Reserva x : lista) {
-            if (esVentaDelMes(x, mes, anio) && x.getPaquete().getTipoDestino() == TipoDestino.INTERNACIONAL) {
-                ti = ti + x.getMontoTotal().doubleValue();
-                ci++;
-                pi = pi + x.getPasajeros();
+        double totalInternacional = 0;
+        int reservasInternacionales = 0;
+        int pasajerosInternacionales = 0;
+        for (Reserva reserva : reservas) {
+            if (esVentaDelMes(reserva, mes, anio)
+                    && reserva.getPaquete().getTipoDestino() == TipoDestino.INTERNACIONAL) {
+                totalInternacional = totalInternacional + reserva.getMontoTotal().doubleValue();
+                reservasInternacionales++;
+                pasajerosInternacionales = pasajerosInternacionales + reserva.getPasajeros();
             }
         }
-        rep += lineaResumen("Internacional: ", ci, pi, ti);
-        rep += lineaResumen("TOTAL:         ", cn + ci, pn + pi, tn + ti);
+        reporte += lineaResumen("Internacional: ", reservasInternacionales, pasajerosInternacionales,
+                totalInternacional);
+        reporte += lineaResumen("TOTAL:         ", reservasNacionales + reservasInternacionales,
+                pasajerosNacionales + pasajerosInternacionales, totalNacional + totalInternacional);
 
-        rep += "Comision vendedores: S/ " + formatearMonto(calcularComision(tn + ti)) + "\n";
-        rep += lineaDestinoMasVendido(lista, mes, anio);
-        return rep;
+        reporte += "Comision vendedores: S/ "
+                + formatearMonto(calcularComision(totalNacional + totalInternacional)) + "\n";
+        reporte += lineaDestinoMasVendido(reservas, mes, anio);
+        return reporte;
     }
 
     private boolean esVentaDelMes(Reserva reserva, int mes, int anio) {
@@ -63,8 +65,9 @@ public class ReporteVentas {
                 && reserva.getFechaReserva().getYear() == anio;
     }
 
-    private String lineaResumen(String etiqueta, int reservas, int pasajeros, double total) {
-        return etiqueta + reservas + " reservas, " + pasajeros + " pasajeros, S/ " + formatearMonto(total) + "\n";
+    private String lineaResumen(String etiqueta, int cantidadReservas, int pasajeros, double total) {
+        return etiqueta + cantidadReservas + " reservas, " + pasajeros + " pasajeros, S/ " + formatearMonto(total)
+                + "\n";
     }
 
     // comision para los vendedores segun el total vendido
@@ -78,22 +81,23 @@ public class ReporteVentas {
     }
 
     // destino mas vendido (por pasajeros); en empate gana el primero en orden alfabetico
-    private String lineaDestinoMasVendido(List<Reserva> lista, int mes, int anio) {
+    private String lineaDestinoMasVendido(List<Reserva> reservas, int mes, int anio) {
         Map<String, Integer> pasajerosPorDestino = new TreeMap<>();
-        for (Reserva x : lista) {
-            if (esVentaDelMes(x, mes, anio)) {
-                pasajerosPorDestino.merge(x.getPaquete().getDestino(), x.getPasajeros(), Integer::sum);
+        for (Reserva reserva : reservas) {
+            if (esVentaDelMes(reserva, mes, anio)) {
+                pasajerosPorDestino.merge(reserva.getPaquete().getDestino(), reserva.getPasajeros(), Integer::sum);
             }
         }
-        String top = "-";
-        int max = 0;
+        String destinoTop = "-";
+        int maxPasajeros = 0;
         for (Map.Entry<String, Integer> destino : pasajerosPorDestino.entrySet()) {
-            if (destino.getValue() > max) {
-                max = destino.getValue();
-                top = destino.getKey();
+            if (destino.getValue() > maxPasajeros) {
+                maxPasajeros = destino.getValue();
+                destinoTop = destino.getKey();
             }
         }
-        return "Destino mas vendido: " + top + (max > 0 ? " (" + max + " pasajeros)" : "") + "\n";
+        return "Destino mas vendido: " + destinoTop
+                + (maxPasajeros > 0 ? " (" + maxPasajeros + " pasajeros)" : "") + "\n";
     }
 
     private String formatearMonto(double monto) {

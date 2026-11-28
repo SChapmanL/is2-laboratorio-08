@@ -23,52 +23,50 @@ public class GeneradorComprobante {
     static final String PREFIJO_RUC_PERSONA_NATURAL = "10";
     static final String PREFIJO_RUC_EMPRESA = "20";
 
-    private int c = 1;  // correlativo de boletas
-    private int c2 = 1; // correlativo de facturas
+    private int correlativoBoleta = 1;
+    private int correlativoFactura = 1;
 
-    // Genera el comprobante
-    public String generar(Reserva r, String tipo, String ruc, String razonSocial, String direccion,
-                          boolean detalle, LocalDate fecha) {
-        String s = "";
-        // obtener el total
-        double t = r.getMontoTotal().doubleValue();
-        if (r.getEstado() == EstadoReserva.CANCELADA) {
+    public String generar(Reserva reserva, String tipo, String ruc, String razonSocial, String direccion,
+                          boolean conDetalle, LocalDate fechaEmision) {
+        String comprobante = "";
+        double total = reserva.getMontoTotal().doubleValue();
+        if (reserva.getEstado() == EstadoReserva.CANCELADA) {
             throw new IllegalStateException("No se emite comprobante de una reserva cancelada");
         }
         if (tipo.equals("BOLETA")) {
-            s += cabecera("BOLETA DE VENTA ELECTRONICA B001-", c, fecha);
-            c++;
-            s += "Cliente: " + r.getCliente().getNombres() + "\n";
+            comprobante += cabecera("BOLETA DE VENTA ELECTRONICA B001-", correlativoBoleta, fechaEmision);
+            correlativoBoleta++;
+            comprobante += "Cliente: " + reserva.getCliente().getNombres() + "\n";
             // si el monto supera el minimo se debe mostrar el documento del cliente
-            if (t > MONTO_MINIMO_PARA_MOSTRAR_DOCUMENTO) {
-                s += "Documento: " + r.getCliente().getTipoDocumento() + " "
-                        + r.getCliente().getNumeroDocumento() + "\n";
+            if (total > MONTO_MINIMO_PARA_MOSTRAR_DOCUMENTO) {
+                comprobante += "Documento: " + reserva.getCliente().getTipoDocumento() + " "
+                        + reserva.getCliente().getNumeroDocumento() + "\n";
             }
-            s += LINEA_SIMPLE;
-            if (detalle) {
-                s += detallePaquete(r);
+            comprobante += LINEA_SIMPLE;
+            if (conDetalle) {
+                comprobante += detallePaquete(reserva);
             }
-            s += "TOTAL: S/ " + formatearMonto(t) + "\n";
+            comprobante += "TOTAL: S/ " + formatearMonto(total) + "\n";
         } else if (tipo.equals("FACTURA")) {
             validarDatosFactura(ruc, razonSocial);
-            s += cabecera("FACTURA ELECTRONICA F001-", c2, fecha);
-            c2++;
-            s += "Senor(es): " + razonSocial.trim() + "\n";
-            s += "RUC: " + ruc + "\n";
+            comprobante += cabecera("FACTURA ELECTRONICA F001-", correlativoFactura, fechaEmision);
+            correlativoFactura++;
+            comprobante += "Senor(es): " + razonSocial.trim() + "\n";
+            comprobante += "RUC: " + ruc + "\n";
             if (direccion != null && !direccion.trim().isEmpty()) {
-                s += "Direccion: " + direccion.trim() + "\n";
+                comprobante += "Direccion: " + direccion.trim() + "\n";
             }
-            s += LINEA_SIMPLE;
-            if (detalle) {
-                s += detallePaquete(r);
+            comprobante += LINEA_SIMPLE;
+            if (conDetalle) {
+                comprobante += detallePaquete(reserva);
             }
-            s += desgloseImpuestos(r.getPaquete().getTipoDestino(), t);
-            s += "TOTAL: S/ " + formatearMonto(t) + "\n";
+            comprobante += desgloseImpuestos(reserva.getPaquete().getTipoDestino(), total);
+            comprobante += "TOTAL: S/ " + formatearMonto(total) + "\n";
         } else {
             throw new IllegalArgumentException("Tipo de comprobante desconocido: " + tipo);
         }
-        s += pie(r.getCliente().getCategoria());
-        return s;
+        comprobante += pie(reserva.getCliente().getCategoria());
+        return comprobante;
     }
 
     private void validarDatosFactura(String ruc, String razonSocial) {
