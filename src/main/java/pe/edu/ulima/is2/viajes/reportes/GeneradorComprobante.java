@@ -37,8 +37,7 @@ public class GeneradorComprobante {
             comprobante += cabecera("BOLETA DE VENTA ELECTRONICA B001-", correlativoBoleta, fechaEmision);
             correlativoBoleta++;
             comprobante += "Cliente: " + reserva.getCliente().getNombres() + "\n";
-            // si el monto supera el minimo se debe mostrar el documento del cliente
-            if (total > MONTO_MINIMO_PARA_MOSTRAR_DOCUMENTO) {
+            if (debeMostrarDocumento(total)) {
                 comprobante += "Documento: " + reserva.getCliente().getTipoDocumento() + " "
                         + reserva.getCliente().getNumeroDocumento() + "\n";
             }
@@ -53,7 +52,7 @@ public class GeneradorComprobante {
             correlativoFactura++;
             comprobante += "Senor(es): " + razonSocial.trim() + "\n";
             comprobante += "RUC: " + ruc + "\n";
-            if (direccion != null && !direccion.trim().isEmpty()) {
+            if (!estaVacio(direccion)) {
                 comprobante += "Direccion: " + direccion.trim() + "\n";
             }
             comprobante += LINEA_SIMPLE;
@@ -70,13 +69,25 @@ public class GeneradorComprobante {
     }
 
     private void validarDatosFactura(String ruc, String razonSocial) {
-        if (ruc == null || ruc.length() != LONGITUD_RUC
-                || !(ruc.startsWith(PREFIJO_RUC_PERSONA_NATURAL) || ruc.startsWith(PREFIJO_RUC_EMPRESA))) {
+        if (!esRucValido(ruc)) {
             throw new IllegalArgumentException("RUC invalido");
         }
-        if (razonSocial == null || razonSocial.trim().isEmpty()) {
+        if (estaVacio(razonSocial)) {
             throw new IllegalArgumentException("La razon social es obligatoria");
         }
+    }
+
+    private boolean esRucValido(String ruc) {
+        return ruc != null && ruc.length() == LONGITUD_RUC
+                && (ruc.startsWith(PREFIJO_RUC_PERSONA_NATURAL) || ruc.startsWith(PREFIJO_RUC_EMPRESA));
+    }
+
+    private boolean debeMostrarDocumento(double total) {
+        return total > MONTO_MINIMO_PARA_MOSTRAR_DOCUMENTO;
+    }
+
+    private static boolean estaVacio(String texto) {
+        return texto == null || texto.trim().isEmpty();
     }
 
     private String cabecera(String tituloComprobante, int correlativo, LocalDate fechaEmision) {
