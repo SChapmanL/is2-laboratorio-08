@@ -2,7 +2,7 @@
 
 **Curso:** Ingeniería de Software II  
 **Sistema bajo prueba:** ULIMA Tours  
-**Integrantes:** _(completar)_
+**Integrantes:** Chapman López Sebastián Ricardo
 
 > Las pruebas se ejecutaron con JDK 25 (Temurin) y Maven 3.9. `mvn test` → **122 pruebas, BUILD SUCCESS**.
 > Las 2 pruebas marcadas con `@Tag("defecto")` se ejecutan con
