@@ -48,35 +48,9 @@
 
 ### A2. Grafo de flujo
 
-> Versión en draw.io (con nodos predicado resaltados y regiones R1–R9): `informe/grafo-flujo-parteA.drawio`.
+![Grafo de flujo de PoliticaCancelacion#porcentajeReembolso](grafo-flujo-parteA.png)
 
-```mermaid
-graph TD
-    1((1)) -->|V| 2((2))
-    1 -->|F| 3((3))
-    3 -->|V| 4((4))
-    3 -->|F| 5((5))
-    5 -->|V| 6((6))
-    5 -->|F| 7((7))
-    7 -->|V| 8((8))
-    7 -->|F| 9((9))
-    9 -->|V| 10((10))
-    9 -->|F| 13((13))
-    10 -->|V| 11((11))
-    10 -->|F| 12((12))
-    13 -->|V| 14((14))
-    13 -->|F| 16((16))
-    14 -->|V| 15((15))
-    14 -->|F| 16
-    2 --> 17((17))
-    4 --> 17
-    6 --> 17
-    8 --> 17
-    11 --> 17
-    12 --> 17
-    15 --> 17
-    16 --> 17
-```
+> Fuente editable en draw.io: `informe/grafo-flujo-parteA.drawio`.
 
 - **Nodos predicado (P = 8):** 1, 3, 5, 7, 9, 10, 13, 14.
 - **Aristas (E = 24):** 1-2, 1-3, 2-17, 3-4, 3-5, 4-17, 5-6, 5-7, 6-17, 7-8, 7-9, 8-17, 9-10, 9-13, 10-11, 10-12, 11-17, 12-17, 13-14, 13-16, 14-15, 14-16, 15-17, 16-17.
@@ -296,7 +270,7 @@ línea `pago.aprobado()` lanzaría `NullPointerException`. Como la prueba espera
 el NPE la haría fallar: así detectamos que se intentó cobrar sin usar `verify`.
 
 **(b)** En modo estricto, Mockito considera que un stub que no se usa es un error del caso:
-el *Arrange* prepara algo que el *Act* nunca necesitó. Eso indica que (1) la prueba tiene código de
+el **Arrange** prepara algo que el **Act** nunca necesitó. Eso indica que (1) la prueba tiene código de
 más y confunde al lector sobre qué está probando, o (2) el código bajo prueba no sigue el camino que
 creíamos (por ejemplo, terminó antes con una excepción). Es una señal de que el caso está mal
 diseñado o de que la prueba "pasa por la razón equivocada".
@@ -412,8 +386,6 @@ no hay mutante que la represente. Un mutation score alto no garantiza que el có
 
 ## Parte E — Code smells y refactoring
 
-> Por indicación, en E3 se aplicaron **solo 2 técnicas de refactoring** (en lugar de 6), cada una con su commit.
-
 ### E1. Code smells (código original)
 
 | # | Code smell | Ubicación | Evidencia | Consecuencia | Refactoring propuesto |
@@ -435,69 +407,87 @@ no hay mutante que la represente. Un mutation score alto no garantiza que el có
 
 ### E2 / E4. Métricas antes y después
 
-| Método | Métrica | Antes | Después |
-|--------|---------|-------|---------|
-| `GeneradorComprobante#generar` | Líneas de código | 106 | 43 |
-| | V(G) | 28 | 9 |
+| Método | Métrica | Antes (código original) | Después (7 refactorings) |
+|--------|---------|-------------------------|--------------------------|
+| `GeneradorComprobante#generar` | Líneas de código | 106 | 22 |
+| | V(G) | 28 | 4 |
 | | Parámetros | 7 | 7 |
-| `ReporteVentas#generar` | Líneas de código | 75 | 35 |
-| | V(G) | 22 | 8 |
+| `ReporteVentas#generar` | Líneas de código | 75 | 14 |
+| | V(G) | 22 | 2 |
 | | Parámetros | 3 | 3 |
 
 V(G) calculado contando decisiones (`if`, `else if`, `for`, `?:`, `&&`, `||`) + 1, y comprobado con
-el contador `COMPLEXITY` de JaCoCo. La complejidad no desapareció: se repartió en métodos pequeños
-(`validarDatosFactura` = 7, `lineaDestinoMasVendido` = 6, el resto ≤ 4), cada uno con un nombre que
-dice lo que hace. El número de parámetros no cambió porque no aplicamos *Introduce Parameter Object*
-(cambiaría la firma pública que usa `App`, que está fuera del paquete `reportes`).
+el contador `COMPLEXITY` de JaCoCo. La complejidad no desapareció del todo: se repartió en métodos y
+clases pequeñas, cada una con un nombre que dice lo que hace. El método más complejo del paquete ahora
+es `lineaDestinoMasVendido` (V(G) = 6); antes eran los dos `generar` con 28 y 22.
 
-### E3. Refactorings aplicados (2 técnicas, un commit cada una)
+El número de parámetros no cambió porque **no** aplicamos **Introduce Parameter Object**: cambiaría la
+firma pública `generar(...)` que usa `App`, que está fuera del paquete `reportes` (el enunciado solo
+permite modificar ese paquete).
 
-`mvn test` en verde antes de cada commit (122 pruebas).
+### E3. Refactorings aplicados (7 técnicas, un commit cada una)
 
-| Commit | Técnica | Qué se hizo |
-|--------|---------|-------------|
-| `6734e57` | **Extract Method** | `GeneradorComprobante`: `cabecera`, `detallePaquete`, `desgloseImpuestos`, `pie`, `validarDatosFactura`, `formatearFecha`, `formatearMonto`. `ReporteVentas`: `esVentaDelMes`, `lineaResumen`, `calcularComision`, `lineaDestinoMasVendido`, `formatearMonto`. Elimina el código duplicado entre boleta y factura y las 3 copias del filtro. |
-| `ca472df` | **Replace Magic Number with Symbolic Constant** | `LINEA_DOBLE`, `LINEA_SIMPLE`, `RUC_AGENCIA`, `MONTO_MINIMO_PARA_MOSTRAR_DOCUMENTO`, `FACTOR_IGV`, `LONGITUD_RUC`, `PREFIJO_RUC_PERSONA_NATURAL`, `PREFIJO_RUC_EMPRESA`; `UMBRAL_COMISION_ALTA/MEDIA`, `TASA_COMISION_ALTA/MEDIA/BASE`. |
+`mvn test` en verde (122 pruebas) antes de cada commit. Historial: `git log --oneline`.
+
+| # | Commit | Técnica | Qué se hizo | Smell que ataca (E1) |
+|---|--------|---------|-------------|----------------------|
+| 1 | `6734e57` | **Extract Method** | `GeneradorComprobante`: `cabecera`, `detallePaquete`, `desgloseImpuestos`, `pie`, `validarDatosFactura`, `formatearFecha`, `formatearMonto`. `ReporteVentas`: `esVentaDelMes`, `lineaResumen`, `calcularComision`, `lineaDestinoMasVendido`. | 1, 2, 9, 10, 11, 12 |
+| 2 | `ca472df` | **Replace Magic Number with Symbolic Constant** | `LINEA_DOBLE`, `LINEA_SIMPLE`, `RUC_AGENCIA`, `MONTO_MINIMO_PARA_MOSTRAR_DOCUMENTO`, `FACTOR_IGV`, `LONGITUD_RUC`, `PREFIJO_RUC_*`, `UMBRAL_COMISION_*`, `TASA_COMISION_*`. | 4 |
+| 3 | `281cbfa` | **Remove Dead Code** | Se eliminó `formatoAntiguo`, que ningún código llamaba. | 6 |
+| 4 | `c7a98b3` | **Rename Variable / Rename Field** | `c` → `correlativoBoleta`, `c2` → `correlativoFactura`, `s` → `comprobante`, `t` → `total`, `r` → `reserva`, `tn/cn/pn` → `totalNacional/reservasNacionales/pasajerosNacionales`, `x` → `reserva`, `rep` → `reporte`, `top/max` → `destinoTop/maxPasajeros`… | 7 |
+| 5 | `d96d3d6` | **Decompose Conditional** | La condición del RUC pasó a `esRucValido(ruc)`; `total > 700` a `debeMostrarDocumento(total)`; las validaciones de texto vacío a `estaVacio(texto)`. | 1 |
+| 6 | `5023746` | **Replace Conditional with Polymorphism** | El `if (tipo.equals("BOLETA")) … else if ("FACTURA")` se reemplazó por la clase abstracta `Comprobante` con las subclases `Boleta` y `Factura`. Cada una lleva su correlativo, sus validaciones, los datos del cliente y los totales. `GeneradorComprobante` elige la subclase con un `Map`. | 5 |
+| 7 | `fa98701` | **Extract Class** | Nueva clase `ResumenVentas` (cantidad de reservas, pasajeros y total) con `agregar`, `sumar` y `linea`. Reemplaza los dos bucles casi iguales (nacional / internacional) y las 6 variables sueltas. | 9, 10 |
+
+Smells de E1 que **no** se atacaron: Long Parameter List (3) y Primitive Obsession del dinero en
+`double` (8). Ver E6.
 
 ### E5. PIT sobre el paquete `reportes`
 
-| | Antes | Después |
-|--|-------|---------|
-| Mutantes generados | 83 | 76 |
-| Muertos | 74 | 73 |
-| Mutation score | **89 %** | **96 %** |
+| | Antes (código original) | Después (7 refactorings) |
+|--|-------------------------|--------------------------|
+| Mutantes generados | 83 | 82 |
+| Muertos | 74 | 80 |
+| Mutation score | **89 %** | **98 %** |
 | Sobrevivientes | 8 | 2 |
-| Sin cobertura | 1 (`formatoAntiguo`) | 1 (`formatoAntiguo`) |
+| Sin cobertura | 1 (`formatoAntiguo`) | 0 |
 
-**¿Cambió el mutation score?** Sí, pero **no porque las pruebas mejoraran** (no las tocamos), sino
-porque el código duplicado desapareció. Antes había **8** mutantes vivos del mismo tipo
-(`ConditionalsBoundaryMutator` en `getDayOfMonth() < 10` y `getMonthValue() < 10`, repetidos en 4
-copias del formato de fecha). Al extraer `formatearFecha` quedaron solo **2** (líneas 133–134).
+**¿Cambió el mutation score?** Sí, pero **no porque las pruebas mejoraran** (no se tocaron), sino
+porque cambió el código:
+- Antes había **8** mutantes vivos del mismo tipo (`ConditionalsBoundaryMutator` en
+  `getDayOfMonth() < 10` y `getMonthValue() < 10`), repetidos en las **4 copias** del formato de fecha.
+  Al extraer `formatearFecha` (Extract Method) quedan solo **2** (`GeneradorComprobante`, líneas 88–89).
+- El mutante **sin cobertura** de `formatoAntiguo` desapareció con **Remove Dead Code**.
+- Las clases nuevas (`Boleta`, `Factura`, `Comprobante`, `ResumenVentas`) tienen 100 % de mutantes muertos.
 
-**¿Qué revelan?** El mutante cambia `< 10` por `<= 10`: con el día 10 o el mes 10 imprimiría `010`.
-Ninguna prueba de caracterización usa una fecha con día 10 o mes 10, entonces no lo notan. Las pruebas
-de caracterización solo "fotografían" algunos ejemplos; no cubren todos los valores límite.
-El mutante sin cobertura de `formatoAntiguo` confirma que es código muerto (ninguna prueba ni el sistema lo llaman).
+**¿Qué revelan los sobrevivientes?** El mutante cambia `< 10` por `<= 10`: con el día 10 o el mes 10
+imprimiría `010`. Ninguna prueba de caracterización usa una fecha con día 10 o mes 10, entonces no lo
+notan. Las pruebas de caracterización solo "fotografían" algunos ejemplos y no cubren todos los valores
+límite. Además, el mutation score "sube" con solo deduplicar código: es una métrica relativa a la
+cantidad de mutantes, y un mismo hueco en las pruebas se contaba 4 veces.
 
 ### E6. Reflexión
 
 - **¿Por qué es riesgoso refactorizar sin pruebas?** Refactorizar es cambiar la estructura **sin
   cambiar el comportamiento**. Sin pruebas no hay forma de saber si el comportamiento cambió: un
-  espacio de más en la cabecera, un redondeo distinto o un `>` que se volvió `>=` pasarían desapercibidos
-  hasta que lo note un cliente o SUNAT. Las pruebas nos avisaron en segundos después de cada paso.
+  espacio de más en la cabecera, un redondeo distinto o un `>` que se volvió `>=` pasarían
+  desapercibidos hasta que lo note un cliente o SUNAT. En este laboratorio, en el refactoring de
+  **Rename** se nos coló un error (un `\n` mal escrito que rompía las cadenas). El build lo detectó
+  antes del commit.
 - **¿Por qué pruebas de caracterización y no basadas en la especificación?** Porque `reportes` **no
   tiene una especificación escrita**: lo único que sabemos es lo que el código hace hoy. Además, en un
-  refactoring el objetivo es **conservar el comportamiento actual**, aunque tenga detalles raros
-  (como el desglose de IGV con `double`). Una prueba de caracterización fija exactamente eso, incluso los
+  refactoring el objetivo es **conservar el comportamiento actual**, aunque tenga detalles raros (como
+  el desglose de IGV con `double`). Una prueba de caracterización fija exactamente eso, incluso los
   posibles errores, que se corregirían después en un cambio aparte.
 - **¿Qué refactoring no nos atreveríamos a hacer solo con estas pruebas?**
   - **Replace Primitive with Object (`double` → `BigDecimal`)** en montos e IGV: `2767 / 1.18` con
-    `double` y con `BigDecimal` + `HALF_UP` pueden diferir en el último centavo en algunos montos que
-    las 7 pruebas no prueban. Habría que agregar muchos casos de redondeo primero.
-  - **Reemplazar el formato manual de fechas** por `DateTimeFormatter`/`%02d`: las pruebas no usan
-    días ni meses con valor 10 (justo lo que mostró PIT), así que no detectarían un error en esa frontera.
-  - **Introduce Parameter Object / Replace Conditional with Polymorphism** para el tipo de comprobante:
-    cambia la API que usa `App`, y `App` no tiene pruebas.
+    `double` y con `BigDecimal` + `HALF_UP` pueden diferir en el último centavo en montos que las 7
+    pruebas no prueban. Habría que agregar muchos casos de redondeo primero.
+  - **Reemplazar el formato manual de fechas** por `DateTimeFormatter`/`%02d`: las pruebas no usan días
+    ni meses con valor 10 (justo lo que mostró PIT), así que no detectarían un error en esa frontera.
+  - **Introduce Parameter Object** en `generar(...)`: cambia la API que usa `App`, y `App` no tiene
+    pruebas. Para el **Replace Conditional with Polymorphism** sí nos atrevimos porque la firma pública
+    no cambió y las pruebas cubren boleta, factura, tipo desconocido y correlativos independientes.
 
 ---
 
