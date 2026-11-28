@@ -8,8 +8,8 @@
 > Las 2 pruebas marcadas con `@Tag("defecto")` se ejecutan con
 > `mvn test -Dexcluir.grupos=ninguno -Dgroups=defecto` y **fallan a propósito** (evidencian DEF-01 y DEF-02).
 >
-> Los reportes HTML de JaCoCo y PIT (antes y después) se copiaron a `informe/evidencias/`; de ahí se
-> sacan las capturas pedidas.
+> Los reportes HTML de JaCoCo y PIT (antes y después) se copiaron a `informe/evidencias/`; las capturas pedidas
+> están en `informe/capturas/` y se incluyen como figuras en cada parte.
 
 ---
 
@@ -106,7 +106,8 @@ Además agregamos 5 casos de valores límite (CB-L01 a CB-L05: reserva CANCELADA
 
 - Archivo: `src/test/java/pe/edu/ulima/is2/viajes/cajablanca/PoliticaCancelacionTest.java` (14 pruebas).
 - JaCoCo para `PoliticaCancelacion`: **16/16 ramas (100 %)**, 18/18 líneas.
-  Captura: `informe/evidencias/jacoco-despues/pe.edu.ulima.is2.viajes.servicio/PoliticaCancelacion.html`.
+
+![Cobertura de JaCoCo de PoliticaCancelacion: 16/16 ramas](capturas/jacoco-politica.png)
 
 ---
 
@@ -335,7 +336,9 @@ HALF_UP con 10.05 × 0.97 = 9.7485 → 9.75).
 |--|-------|---------|
 | Mutation score `CalculadoraPrecio` | 6/24 (**25 %**) | 23/24 (**96 %**) |
 
-Capturas: `informe/evidencias/pit-calculadora-antes/` y `informe/evidencias/pit-calculadora-despues/`.
+![PIT de CalculadoraPrecio antes de mejorar las pruebas: 6/24 (25 %)](capturas/pit-calc-antes.png)
+
+![PIT de CalculadoraPrecio después de mejorar las pruebas: 23/24 (96 %)](capturas/pit-calc-despues.png)
 
 ### D4. Mutante equivalente
 
@@ -451,6 +454,10 @@ Smells de E1 que **no** se atacaron: Long Parameter List (3) y Primitive Obsessi
 | Mutation score | **89 %** | **98 %** |
 | Sobrevivientes | 8 | 2 |
 | Sin cobertura | 1 (`formatoAntiguo`) | 0 |
+
+![PIT del paquete reportes antes del refactoring: 74/83 (89 %)](capturas/pit-rep-antes.png)
+
+![PIT del paquete reportes después de los 7 refactorings: 80/82 (98 %)](capturas/pit-rep-despues.png)
 
 **¿Cambió el mutation score?** Sí, pero **no porque las pruebas mejoraran** (no se tocaron), sino
 porque cambió el código:
