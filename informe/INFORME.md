@@ -48,6 +48,8 @@
 
 ### A2. Grafo de flujo
 
+> Versión en draw.io (con nodos predicado resaltados y regiones R1–R9): `informe/grafo-flujo-parteA.drawio`.
+
 ```mermaid
 graph TD
     1((1)) -->|V| 2((2))
